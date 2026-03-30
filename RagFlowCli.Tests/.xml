@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>RagFlowCli.Tests</name>
+    </assembly>
+    <members>
+        <member name="T:RagFlowCli.Tests.RagFlowConfigLoadingTests">
+            <summary>
+            配置加载测试
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Tests.RagFlowConfigValidationTests">
+            <summary>
+            配置验证测试
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Tests.LoggingServiceTests">
+            <summary>
+            日志服务测试
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Tests.SecureStorageTests">
+            <summary>
+            安全存储测试
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Tests.MockHttpMessageHandler">
+            <summary>
+            Mock HTTP message handler for testing
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Tests.TableFormatterTests">
+            <summary>
+            TableFormatter 测试
+            </summary>
+        </member>
+    </members>
+</doc>
