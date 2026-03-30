@@ -1,0 +1,7 @@
+{
+  "baseUrl": "https://ragflow.getac.com",
+  "apiKey": "ragflow-YOUR_API_KEY_HERE",
+  "defaultTopK": 30,
+  "defaultModel": "qwen-plus",
+  "defaultSimilarityThreshold": 0.2
+}

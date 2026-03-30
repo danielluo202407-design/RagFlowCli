@@ -1,0 +1,272 @@
+# .gitignore for RAGFlow CLI (.NET 10)
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio cache/options directory
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio 2015/2017/2019/2022
+.vscode/
+*.code-workspace
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# Publish output
+publish/
+*.pdb
+*.dll
+*.exe
+
+# NuGet packages
+*.nupkg
+*.snupkg
+.nuget/
+nuget.config
+packages/
+
+# Test results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.trx
+coverage/
+*.coverage
+*.coveragexml
+
+# NCrunch
+_NCrunch_*
+.*crunch*.local.xml
+nCrunchTemp_*
+
+# MightyMoose
+*.mm.*
+.autotest
+
+# Resharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# WebStorm
+.idea/
+
+# InstallShield
+Release/
+
+# DotCover
+*.DotCover
+
+# CodeRush
+.cr/
+
+# Python Tools for Visual Studio
+*.pyproj
+*.pyproj.user
+
+# Mono Develop
+*.mono/
+*.pidb
+*.userprefs
+
+# Backup files
+*.bak
+*.backup
+*.broken
+*.orig
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# Application specific
+*.log
+*.tmp
+*.temp
+
+# Configuration files with secrets
+config.json
+*.config.json
+!config.example.json
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# User-specific files
+*.user
+*.local
+
+# Temporary files
+tmp/
+temp/
+*.swp
+*.swo
+*~
+
+# OpenCode session files
+.opencode/sessions/
+.opencode/state.json
+
+# Session and history files
+*.session
+.history
+
+# Local configuration overrides
+local.json
+local.*.json
+
+# Test data
+test-data/
+testdata/
+!test-data/.gitkeep
+!testdata/.gitkeep
+
+# Documentation build output
+docs/_build/
+docs/build/
+
+# IDE specific
+.vscode/
+.idea/
+
+# Build artifacts
+artifacts/
+
+# PDF generation temporary files
+*_with_bookmarks.pdf
+*_generated.pdf
+
+# Coverage reports
+coverage-report/
+coverage-reports/
+coverage-report.xml
+
+# Performance profiles
+*.perf
+*.profile
+
+# Debug dumps
+*.dmp
+*.dump
+
+# Crash reports
+crashes/
+
+# Old version backups
+*.old
+*.orig
+
+# Temporary upload files
+uploads/
+temp-uploads/
+
+# Temporary files with specific names
+nul
+NUL
+
+# Local test results
+test-results/
+test_output/
+
+# Development notes
+notes.md
+TODO.md
+FIXME.md
+
+# Local scripts (not for commit)
+local-*.ps1
+local-*.sh
+local-*.bat
+
+# Personal configuration
+.ragflow/
+config.local.json
+
+# Build cache
+.cache/
+*.cache
+
+# Lock files (keep package.lock if exists)
+*.lock.json
+!packages.lock.json
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Node modules (if using Node.js tools)
+node_modules/
+
+# Python virtual environments
+venv/
+.venv/
+env/
+. pytest_cache/
+__pycache__/
+.ruff_cache/
+
+# Python scripts temporary files
+*.pyc
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Ruby
+*.gem
+*.lock
+
+# Go
+vendor/
+go.sum
+
+# Rust
+target/
+
+# Java
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.fuse_hidden*
+.Trash-*
+.nfs-*

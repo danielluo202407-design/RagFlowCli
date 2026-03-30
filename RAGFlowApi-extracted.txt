@@ -1,0 +1,1673 @@
+=== Page 1 ===
+RAGFlow
+ ragﬂow.getac.com AI 摘要预计 53.67 分钟
+sidebar_position: 4 slug: /http_api_reference
+HTTP API
+A complete reference for RAGFlow's RESTful API. Before proceeding, please ensure you have your RAGFlow API key ready for authentication.
+ERROR CODES
+Code Message Description
+400 Bad Request Invalid request parameters
+401 Unauthorized Unauthorized access
+403 Forbidden Access denied
+404 Not Found Resource not found
+500 Internal Server ErrorServer internal error
+1001Invalid Chunk ID Invalid Chunk ID
+1002Chunk Update FailedChunk update failed
+OpenAI-Compatible API
+Create chat completion
+POST/api/v1/chats_openai/{chat_id}/chat/completions
+Creates a model response for a given chat conversation.
+This API follows the same request and response format as OpenAI's API. It allows you to interact with the model in a manner similar to how you wouldwith OpenAI's API.
+Request
+Method: POSTURL: /api/v1/chats_openai/{chat_id}/chat/completions
+Headers:
+'content-Type: application/json'
+'Authorization: Bearer <YOUR_API_KEY>'
+Body:
+"model": string
+"messages": object list
+"stream": boolean
+Request example
+Request Parameters
+model (Body parameter) string, RequiredThe model used to generate the response. The server will parse this automatically, so you can set it to any value for now.
+Dark
+Light JavaScript
+1 curl --request POST \2      --url http://{address}/api/v1/chats_openai/{chat_id}/chat/completions \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --data '{6         "model": "model",7         "messages": [{"role": "user", "content": "Say this is a test!"}],8         "stream": true9       }'
+
+=== Page 2 ===
+messages (Body parameter) list[object], RequiredA list of historical chat messages used to generate the response. This must contain at least one message with the user role.
+stream (Body parameter) boolean
+Whether to receive the response as a stream. Set this to false explicitly if you prefer to receive the entire response in one go instead of as a stream.
+Response
+Stream:
+Non-stream:
+Failure:
+ 
+Dark
+Light JavaScript
+1 data:{2     "id": "chatcmpl-3b0397f277f511f0b47f729e3aa55728",3     "choices": [4         {5             "delta": {6                 "content": "Hello! It seems like you're just greeting me. If you have a specific",7                 "role": "assistant",8                 "function_call": null,9                 "tool_calls": null,10                 "reasoning_content": null11             },12             "finish_reason": null,13             "index": 0,14             "logprobs": null15         }16     ],17     "created": 1755084508,18     "model": "model",19     "object": "chat.completion.chunk",20     "system_fingerprint": "",21     "usage": null22 }2324 data:{"id": "chatcmpl-3b0397f277f511f0b47f729e3aa55728", "choices": [{"delta": {"content": " question or need information, feel free to ask, and I'll d2526 data:{"id": "chatcmpl-3b0397f277f511f0b47f729e3aa55728", "choices": [{"delta": {"content": " to assist you based on the knowledge base provided.", "rol2728 data:{"id": "chatcmpl-3b0397f277f511f0b47f729e3aa55728", "choices": [{"delta": {"content": null, "role": "assistant", "function_call": null, "tool_call2930 data:[DONE]
+Dark
+Light JavaScript
+1 {2     "choices": [3         {4             "finish_reason": "stop",5             "index": 0,6             "logprobs": null,7             "message": {8                 "content": "Hello! I'm your smart assistant. What can I do for you?",9                 "role": "assistant"10             }11         }12     ],13     "created": 1755084403,14     "id": "chatcmpl-3b0397f277f511f0b47f729e3aa55728",15     "model": "model",16     "object": "chat.completion",17     "usage": {18         "completion_tokens": 55,19         "completion_tokens_details": {20             "accepted_prediction_tokens": 55,21             "reasoning_tokens": 5,22             "rejected_prediction_tokens": 023         },24         "prompt_tokens": 5,25         "total_tokens": 6026     }27 }
+Dark
+
+=== Page 3 ===
+Create agent completion
+POST/api/v1/agents_openai/{agent_id}/chat/completions
+Creates a model response for a given chat conversation.
+This API follows the same request and response format as OpenAI's API. It allows you to interact with the model in a manner similar to how you wouldwith OpenAI's API.
+Request
+Method: POSTURL: /api/v1/agents_openai/{agent_id}/chat/completions
+Headers:
+'content-Type: application/json'
+'Authorization: Bearer <YOUR_API_KEY>'
+Body:
+"model": string
+"messages": object list
+"stream": boolean
+Request example
+Request Parameters
+model (Body parameter) string, RequiredThe model used to generate the response. The server will parse this automatically, so you can set it to any value for now.
+messages (Body parameter) list[object], RequiredA list of historical chat messages used to generate the response. This must contain at least one message with the user role.
+stream (Body parameter) boolean
+Whether to receive the response as a stream. Set this to false explicitly if you prefer to receive the entire response in one go instead of as a stream.
+session_id (Body parameter) string
+Agent session id.
+Response
+Stream:
+Light JavaScript
+1 {2   "code": 102,3   "message": "The last content of this conversation is not from user."4 }
+Dark
+Light JavaScript
+1 curl --request POST \2      --url http://{address}/api/v1/agents_openai/{agent_id}/chat/completions \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --data '{6         "model": "model",7         "messages": [{"role": "user", "content": "Say this is a test!"}],8         "stream": true9       }'
+Dark
+Light JavaScript
+1 ...2
+
+=== Page 4 ===
+Non-stream:
+ 
+3 data: {4     "id": "c39f6f9c83d911f0858253708ecb6573",5     "object": "chat.completion.chunk",6     "model": "d1f79142831f11f09cc51795b9eb07c0",7     "choices": [8         {9             "delta": {10                 "content": " terminal"11             },12             "finish_reason": null,13             "index": 014         }15     ]16 }1718 data: {19     "id": "c39f6f9c83d911f0858253708ecb6573",20     "object": "chat.completion.chunk",21     "model": "d1f79142831f11f09cc51795b9eb07c0",22     "choices": [23         {24             "delta": {25                 "content": "."26             },27             "finish_reason": null,28             "index": 029         }30     ]31 }3233 data: {34     "id": "c39f6f9c83d911f0858253708ecb6573",35     "object": "chat.completion.chunk",36     "model": "d1f79142831f11f09cc51795b9eb07c0",37     "choices": [38         {39             "delta": {40                 "content": "",41                 "reference": {42                     "chunks": {43                         "20": {44                             "id": "4b8935ac0a22deb1",45                             "content": "```cd /usr/ports/editors/neovim/ && make install```## Android[Termux](https://github.com/termux/termux-app) off46                             "document_id": "4bdd2ff65e1511f0907f09f583941b45",47                             "document_name": "INSTALL22.md",48                             "dataset_id": "456ce60c5e1511f0907f09f583941b45",49                             "image_id": "",50                             "positions": [51                                 [52                                     12,53                                     11,54                                     11,55                                     11,56                                     1157                                 ]58                             ],59                             "url": null,60                             "similarity": 0.5697155305154673,61                             "vector_similarity": 0.7323851005515574,62                             "term_similarity": 0.5000000005,63                             "doc_type": ""64                         }65                     },66                     "doc_aggs": {67                         "INSTALL22.md": {68                             "doc_name": "INSTALL22.md",69                             "doc_id": "4bdd2ff65e1511f0907f09f583941b45",70                             "count": 371                         },72                         "INSTALL.md": {73                             "doc_name": "INSTALL.md",74                             "doc_id": "4bd7fdd85e1511f0907f09f583941b45",75                             "count": 276                         },77                         "INSTALL(1).md": {78                             "doc_name": "INSTALL(1).md",79                             "doc_id": "4bdfb42e5e1511f0907f09f583941b45",80                             "count": 281                         },82                         "INSTALL3.md": {83                             "doc_name": "INSTALL3.md",84                             "doc_id": "4bdab5825e1511f0907f09f583941b45",85                             "count": 186                         }87                     }88                 }89             },90             "finish_reason": null,91             "index": 092         }93     ]94 }9596 data: [DONE]
+Dark
+Light JavaScript
+
+=== Page 5 ===
+Failure:
+DATASET MANAGEMENT
+Create dataset
+POST/api/v1/datasets
+ 
+1 {2     "choices": [3         {4             "finish_reason": "stop",5             "index": 0,6             "logprobs": null,7             "message": {8                 "content": "\nTo install Neovim, the process varies depending on your operating system:\n\n### For Windows:\n1. **Download from GitHub*9                 "reference": {10                     "chunks": {11                         "20": {12                             "content": "```cd /usr/ports/editors/neovim/ && make install```## Android[Termux](https://github.com/termux/termux-app) off13                             "dataset_id": "456ce60c5e1511f0907f09f583941b45",14                             "doc_type": "",15                             "document_id": "4bdd2ff65e1511f0907f09f583941b45",16                             "document_name": "INSTALL22.md",17                             "id": "4b8935ac0a22deb1",18                             "image_id": "",19                             "positions": [20                                 [21                                     12,22                                     11,23                                     11,24                                     11,25                                     1126                                 ]27                             ],28                             "similarity": 0.5697155305154673,29                             "term_similarity": 0.5000000005,30                             "url": null,31                             "vector_similarity": 0.732385100551557432                         }33                     },34                     "doc_aggs": {35                         "INSTALL(1).md": {36                             "count": 2,37                             "doc_id": "4bdfb42e5e1511f0907f09f583941b45",38                             "doc_name": "INSTALL(1).md"39                         },40                         "INSTALL.md": {41                             "count": 2,42                             "doc_id": "4bd7fdd85e1511f0907f09f583941b45",43                             "doc_name": "INSTALL.md"44                         },45                         "INSTALL22.md": {46                             "count": 3,47                             "doc_id": "4bdd2ff65e1511f0907f09f583941b45",48                             "doc_name": "INSTALL22.md"49                         },50                         "INSTALL3.md": {51                             "count": 1,52                             "doc_id": "4bdab5825e1511f0907f09f583941b45",53                             "doc_name": "INSTALL3.md"54                         }55                     }56                 },57                 "role": "assistant"58             }59         }60     ],61     "created": null,62     "id": "c39f6f9c83d911f0858253708ecb6573",63     "model": "d1f79142831f11f09cc51795b9eb07c0",64     "object": "chat.completion",65     "param": null,66     "usage": {67         "completion_tokens": 415,68         "completion_tokens_details": {69             "accepted_prediction_tokens": 0,70             "reasoning_tokens": 0,71             "rejected_prediction_tokens": 072         },73         "prompt_tokens": 6,74         "total_tokens": 42175     }76 }
+Dark
+Light JavaScript
+1 {2   "code": 102,3   "message": "The last content of this conversation is not from user."4 }
+
+=== Page 6 ===
+Creates a dataset.
+Request
+Method: POSTURL: /api/v1/datasets
+Headers:
+'content-Type: application/json'
+'Authorization: Bearer <YOUR_API_KEY>'
+Body:
+"name": string
+"avatar": string
+"description": string
+"embedding_model": string
+"permission": string
+"chunk_method": string
+"parser_config": object
+Request example
+Request parameters
+"name": (Body parameter), string, RequiredThe unique name of the dataset to create. It must adhere to the following requirements:
+Basic Multilingual Plane (BMP) onlyMaximum 128 charactersCase-insensitive
+"avatar": (Body parameter), string
+Base64 encoding of the avatar.
+Maximum 65535 characters
+"description": (Body parameter), string
+A brief description of the dataset to create.
+Maximum 65535 characters
+"embedding_model": (Body parameter), string
+The name of the embedding model to use. For example: "BAAI/bge-large-zh-v1.5@BAAI"
+Maximum 255 charactersMust follow model_name@model_factory format
+"permission": (Body parameter), string
+Speciﬁes who can access the dataset to create. Available options:
+"me": (Default) Only you can manage the dataset.
+"team": All team members can manage the dataset.
+"chunk_method": (Body parameter), enum<string>
+The chunking method of the dataset to create. Available options:
+"naive": General (default)
+"book": Book
+"email": Email
+"laws": Laws
+"manual": Manual
+"one": One
+"paper": Paper
+Dark
+Light JavaScript
+1 curl --request POST \2      --url http://{address}/api/v1/datasets \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --data '{6       "name": "test_1"7       }'
+
+=== Page 7 ===
+"picture": Picture
+"presentation": Presentation
+"qa": Q&A
+"table": Table
+"tag": Tag
+"parser_config": (Body parameter), object
+The conﬁguration settings for the dataset parser. The attributes in this JSON object vary with the selected "chunk_method":
+If "chunk_method" is "naive", the "parser_config" object contains the following attributes:
+"auto_keywords": int
+Defaults to 0
+Minimum: 0
+Maximum: 32
+"auto_questions": int
+Defaults to 0
+Minimum: 0
+Maximum: 10
+"chunk_token_num": int
+Defaults to 512
+Minimum: 1
+Maximum: 2048
+"delimiter": string
+Defaults to "\n".
+"html4excel": bool Indicates whether to convert Excel documents into HTML format.Defaults to false
+"layout_recognize": string
+Defaults to DeepDOC
+"tag_kb_ids": array<string> refer to Use tag setMust include a list of dataset IDs, where each dataset is parsed using the   Tag Chunking Method
+"task_page_size": int For PDF only.Defaults to 12
+Minimum: 1
+"raptor": object RAPTOR-speciﬁc settings.Defaults to: {"use_raptor": false}
+"graphrag": object GRAPHRAG-speciﬁc settings.Defaults to: {"use_graphrag": false}
+If "chunk_method" is "qa", "manuel", "paper", "book", "laws", or "presentation", the "parser_config" object contains the following attribute:
+"raptor": object RAPTOR-speciﬁc settings.Defaults to: {"use_raptor": false}.If "chunk_method" is "table", "picture", "one", or "email", "parser_config" is an empty JSON object.
+Response
+Success:
+Dark
+Light JavaScript
+1 {2     "code": 0,3     "data": {4         "avatar": null,5         "chunk_count": 0,6         "chunk_method": "naive",7         "create_date": "Mon, 28 Apr 2025 18:40:41 GMT",8         "create_time": 1745836841611,9         "created_by": "3af81804241d11f0a6a79f24fc270c7f",10         "description": null,11         "document_count": 0,12         "embedding_model": "BAAI/bge-large-zh-v1.5@BAAI",13         "id": "3b4de7d4241d11f0a6a79f24fc270c7f",14         "language": "English",15         "name": "RAGFlow example",16         "pagerank": 0,17         "parser_config": {18             "chunk_token_num": 128, 19             "delimiter": "\\n!?;。；！？", 20             "html4excel": false, 21             "layout_recognize": "DeepDOC", 22             "raptor": {23                 "use_raptor": false24                 }25             },26         "permission": "me",27         "similarity_threshold": 0.2,28         "status": "1",29         "tenant_id": "3af81804241d11f0a6a79f24fc270c7f",
+
+=== Page 8 ===
+Failure:
+Delete datasets
+DELETE/api/v1/datasets
+Deletes datasets by ID.
+Request
+Method: DELETEURL: /api/v1/datasets
+Headers:
+'content-Type: application/json'
+'Authorization: Bearer <YOUR_API_KEY>'
+Body:
+"ids": list[string] or null
+Request example
+Request parameters
+"ids": (Body parameter), list[string] or null, RequiredSpeciﬁes the datasets to delete:If null, all datasets will be deleted.If an array of IDs, only the speciﬁed datasets will be deleted.If an empty array, no datasets will be deleted.
+Response
+Success:
+30         "token_num": 0,31         "update_date": "Mon, 28 Apr 2025 18:40:41 GMT",32         "update_time": 1745836841611,33         "vector_similarity_weight": 0.3,34     },35 }
+Dark
+Light JavaScript
+1 {2     "code": 101,3     "message": "Dataset name 'RAGFlow example' already exists"4 }
+Dark
+Light JavaScript
+1 curl --request DELETE \2      --url http://{address}/api/v1/datasets \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --data '{6      "ids": ["d94a8dc02c9711f0930f7fbc369eab6d", "e94a8dc02c9711f0930f7fbc369eab6e"]7      }'
+Dark
+Light JavaScript
+1 {2     "code": 0 3 }
+
+=== Page 9 ===
+Failure:
+Update dataset
+PUT/api/v1/datasets/{dataset_id}
+Updates conﬁgurations for a speciﬁed dataset.
+Request
+Method: PUTURL: /api/v1/datasets/{dataset_id}
+Headers:
+'content-Type: application/json'
+'Authorization: Bearer <YOUR_API_KEY>'
+Body:
+"name": string
+"avatar": string
+"description": string
+"embedding_model": string
+"permission": string
+"chunk_method": string
+"pagerank": int
+"parser_config": object
+Request example
+Request parameters
+dataset_id: (Path parameter)The ID of the dataset to update.
+"name": (Body parameter), string
+The revised name of the dataset.Basic Multilingual Plane (BMP) onlyMaximum 128 charactersCase-insensitive
+"avatar": (Body parameter), string
+The updated base64 encoding of the avatar.Maximum 65535 characters
+"embedding_model": (Body parameter), string
+The updated embedding model name.Ensure that "chunk_count" is 0 before updating "embedding_model".Maximum 255 charactersMust follow model_name@model_factory format
+"permission": (Body parameter), string
+The updated dataset permission. Available options:
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "You don't own the dataset."4 }
+Dark
+Light JavaScript
+1 curl --request PUT \2      --url http://{address}/api/v1/datasets/{dataset_id} \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --data '6      {7           "name": "updated_dataset"8      }'
+
+=== Page 10 ===
+"me": (Default) Only you can manage the dataset.
+"team": All team members can manage the dataset.
+"pagerank": (Body parameter), int
+refer to Set page rankDefault: 0
+Minimum: 0
+Maximum: 100
+"chunk_method": (Body parameter), enum<string>
+The chunking method for the dataset. Available options:
+"naive": General (default)
+"book": Book
+"email": Email
+"laws": Laws
+"manual": Manual
+"one": One
+"paper": Paper
+"picture": Picture
+"presentation": Presentation
+"qa": Q&A
+"table": Table
+"tag": Tag
+"parser_config": (Body parameter), object
+The conﬁguration settings for the dataset parser. The attributes in this JSON object vary with the selected "chunk_method":If "chunk_method" is "naive", the "parser_config" object contains the following attributes:
+"auto_keywords": int
+Defaults to 0
+Minimum: 0
+Maximum: 32
+"auto_questions": int
+Defaults to 0
+Minimum: 0
+Maximum: 10
+"chunk_token_num": int
+Defaults to 512
+Minimum: 1
+Maximum: 2048
+"delimiter": string
+Defaults to "\n".
+"html4excel": bool Indicates whether to convert Excel documents into HTML format.Defaults to false
+"layout_recognize": string
+Defaults to DeepDOC
+"tag_kb_ids": array<string> refer to Use tag setMust include a list of dataset IDs, where each dataset is parsed using the   Tag Chunking Method
+"task_page_size": int For PDF only.Defaults to 12
+Minimum: 1
+"raptor": object RAPTOR-speciﬁc settings.Defaults to: {"use_raptor": false}
+"graphrag": object GRAPHRAG-speciﬁc settings.Defaults to: {"use_graphrag": false}
+If "chunk_method" is "qa", "manuel", "paper", "book", "laws", or "presentation", the "parser_config" object contains the following attribute:
+"raptor": object RAPTOR-speciﬁc settings.Defaults to: {"use_raptor": false}.If "chunk_method" is "table", "picture", "one", or "email", "parser_config" is an empty JSON object.
+Response
+Success:
+Dark
+Light JavaScript
+1 {2     "code": 0 3 }
+
+=== Page 11 ===
+Failure:
+List datasets
+GET/api/v1/datasets?page={page}&page_size={page_size}&orderby={orderby}&desc={desc}&name={dataset_name}&id={dataset_id}
+Lists datasets.
+Request
+Method: GETURL: /api/v1/datasets?page={page}&page_size={page_size}&orderby={orderby}&desc={desc}&name={dataset_name}&id={dataset_id}
+Headers:
+'Authorization: Bearer <YOUR_API_KEY>'
+Request example
+Request parameters
+page: (Filter parameter)Speciﬁes the page on which the datasets will be displayed. Defaults to 1.
+page_size: (Filter parameter)The number of datasets on each page. Defaults to 30.
+orderby: (Filter parameter)The ﬁeld by which datasets should be sorted. Available options:
+create_time (default)
+update_time
+desc: (Filter parameter)Indicates whether the retrieved datasets should be sorted in descending order. Defaults to true.
+name: (Filter parameter)The name of the dataset to retrieve.
+id: (Filter parameter)The ID of the dataset to retrieve.
+Response
+Success:
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "Can't change tenant_id."4 }
+Dark
+Light JavaScript
+1 curl --request GET \2      --url http://{address}/api/v1/datasets?page={page}&page_size={page_size}&orderby={orderby}&desc={desc}&name={dataset_name}&id={dataset_id} \3      --header 'Authorization: Bearer <YOUR_API_KEY>'
+Dark
+Light JavaScript
+1 {2     "code": 0,3     "data": [4         {5             "avatar": "",6             "chunk_count": 59,7             "create_date": "Sat, 14 Sep 2024 01:12:37 GMT",
+
+=== Page 12 ===
+Failure:
+Get knowledge graph
+GET/api/v1/datasets/{dataset_id}/knowledge_graph
+Retrieves the knowledge graph of a speciﬁed dataset.
+Request
+Method: GETURL: /api/v1/datasets/{dataset_id}/knowledge_graph
+Headers:
+'Authorization: Bearer <YOUR_API_KEY>'
+Request example
+Request parameters
+dataset_id: (Path parameter)The ID of the target dataset.
+Response
+Success:
+8             "create_time": 1726276357324,9             "created_by": "69736c5e723611efb51b0242ac120007",10             "description": null,11             "document_count": 1,12             "embedding_model": "BAAI/bge-large-zh-v1.5",13             "id": "6e211ee0723611efa10a0242ac120007",14             "language": "English",15             "name": "mysql",16             "chunk_method": "naive",17             "parser_config": {18                 "chunk_token_num": 8192,19                 "delimiter": "\\n",20                 "entity_types": [21                     "organization",22                     "person",23                     "location",24                     "event",25                     "time"26                 ]27             },28             "permission": "me",29             "similarity_threshold": 0.2,30             "status": "1",31             "tenant_id": "69736c5e723611efb51b0242ac120007",32             "token_num": 12744,33             "update_date": "Thu, 10 Oct 2024 04:07:23 GMT",34             "update_time": 1728533243536,35             "vector_similarity_weight": 0.336         }37     ],38     "total": 139 }
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "The dataset doesn't exist"4 }
+Dark
+Light JavaScript
+1 curl --request GET \2      --url http://{address}/api/v1/datasets/{dataset_id}/knowledge_graph \3      --header 'Authorization: Bearer <YOUR_API_KEY>'
+Dark
+
+=== Page 13 ===
+Failure:
+Delete knowledge graph
+DELETE/api/v1/datasets/{dataset_id}/knowledge_graph
+Removes the knowledge graph of a speciﬁed dataset.
+Request
+Method: DELETEURL: /api/v1/datasets/{dataset_id}/knowledge_graph
+Headers:
+'Authorization: Bearer <YOUR_API_KEY>'
+Request example
+Request parameters
+ 
+Light JavaScript
+1 {2     "code": 0,3     "data": {4         "graph": {5             "directed": false,6             "edges": [7                 {8                     "description": "The notice is a document issued to convey risk warnings and operational alerts.<SEP>The notice is a specific instan9                     "keywords": ["9", "8"],10                     "source": "notice",11                     "source_id": ["8a46cdfe4b5c11f0a5281a58e595aa1c"],12                     "src_id": "xxx",13                     "target": "xxx",14                     "tgt_id": "xxx",15                     "weight": 17.016                 }17             ],18             "graph": {19                 "source_id": ["8a46cdfe4b5c11f0a5281a58e595aa1c", "8a7eb6424b5c11f0a5281a58e595aa1c"]20             },21             "multigraph": false,22             "nodes": [23                 {24                     "description": "xxx",25                     "entity_name": "xxx",26                     "entity_type": "ORGANIZATION",27                     "id": "xxx",28                     "pagerank": 0.10804906590624092,29                     "rank": 3,30                     "source_id": ["8a7eb6424b5c11f0a5281a58e595aa1c"]31                 }32             ]33         },34         "mind_map": {}35     }36 }
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "The dataset doesn't exist"4 }
+Dark
+Light JavaScript
+1 curl --request DELETE \2      --url http://{address}/api/v1/datasets/{dataset_id}/knowledge_graph \3      --header 'Authorization: Bearer <YOUR_API_KEY>'
+
+=== Page 14 ===
+dataset_id: (Path parameter)The ID of the target dataset.
+Response
+Success:
+Failure:
+FILE MANAGEMENT WITHIN DATASET
+Upload documents
+POST/api/v1/datasets/{dataset_id}/documents
+Uploads documents to a speciﬁed dataset.
+Request
+Method: POSTURL: /api/v1/datasets/{dataset_id}/documents
+Headers:
+'Content-Type: multipart/form-data'
+'Authorization: Bearer <YOUR_API_KEY>'
+Form:
+'file=@{FILE_PATH}'
+Request example
+Request parameters
+dataset_id: (Path parameter)The ID of the dataset to which the documents will be uploaded.
+'file': (Body parameter)A document to upload.
+Dark
+Light JavaScript
+1 {2     "code": 0,3     "data": true4 }
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "The dataset doesn't exist"4 }
+Dark
+Light JavaScript
+1 curl --request POST \2      --url http://{address}/api/v1/datasets/{dataset_id}/documents \3      --header 'Content-Type: multipart/form-data' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --form 'file=@./test1.txt' \6      --form 'file=@./test2.pdf'
+
+=== Page 15 ===
+Response
+Success:
+Failure:
+Update document
+PUT/api/v1/datasets/{dataset_id}/documents/{document_id}
+Updates conﬁgurations for a speciﬁed document.
+Request
+Method: PUTURL: /api/v1/datasets/{dataset_id}/documents/{document_id}
+Headers:
+'content-Type: application/json'
+'Authorization: Bearer <YOUR_API_KEY>'
+Body:
+"name":string
+"meta_fields":object
+"chunk_method":string
+"parser_config":object
+Request example
+Dark
+Light JavaScript
+1 {2     "code": 0,3     "data": [4         {5             "chunk_method": "naive",6             "created_by": "69736c5e723611efb51b0242ac120007",7             "dataset_id": "527fa74891e811ef9c650242ac120006",8             "id": "b330ec2e91ec11efbc510242ac120004",9             "location": "1.txt",10             "name": "1.txt",11             "parser_config": {12                 "chunk_token_num": 128,13                 "delimiter": "\\n",14                 "html4excel": false,15                 "layout_recognize": true,16                 "raptor": {17                     "use_raptor": false18                 }19             },20             "run": "UNSTART",21             "size": 17966,22             "thumbnail": "",23             "type": "doc"24         }25     ]26 }
+Dark
+Light JavaScript
+1 {2     "code": 101,3     "message": "No file part!"4 }
+Dark
+Light JavaScript
+1 curl --request PUT \2      --url http://{address}/api/v1/datasets/{dataset_id}/documents/{document_id} \
+
+=== Page 16 ===
+Request parameters
+dataset_id: (Path parameter)The ID of the associated dataset.
+document_id: (Path parameter)The ID of the document to update.
+"name": (Body parameter), string
+"meta_fields": (Body parameter), dict[str, Any] The meta ﬁelds of the document.
+"chunk_method": (Body parameter), string
+The parsing method to apply to the document:
+"naive": General
+"manual: Manual
+"qa": Q&A
+"table": Table
+"paper": Paper
+"book": Book
+"laws": Laws
+"presentation": Presentation
+"picture": Picture
+"one": One
+"email": Email
+"parser_config": (Body parameter), object
+The conﬁguration settings for the dataset parser. The attributes in this JSON object vary with the selected "chunk_method":If "chunk_method" is "naive", the "parser_config" object contains the following attributes:
+"chunk_token_num": Defaults to 256.
+"layout_recognize": Defaults to true.
+"html4excel": Indicates whether to convert Excel documents into HTML format. Defaults to false.
+"delimiter": Defaults to "\n".
+"task_page_size": Defaults to 12. For PDF only.
+"raptor": RAPTOR-speciﬁc settings. Defaults to: {"use_raptor": false}.If "chunk_method" is "qa", "manuel", "paper", "book", "laws", or "presentation", the "parser_config" object contains the following attribute:
+"raptor": RAPTOR-speciﬁc settings. Defaults to: {"use_raptor": false}.If "chunk_method" is "table", "picture", "one", or "email", "parser_config" is an empty JSON object.
+Response
+Success:
+Failure:
+Download document
+3      --header 'Authorization: Bearer <YOUR_API_KEY>' \4      --header 'Content-Type: application/json' \5      --data '6      {7           "name": "manual.txt", 8           "chunk_method": "manual", 9           "parser_config": {"chunk_token_num": 128}10      }'
+Dark
+Light JavaScript
+1 {2     "code": 03 }
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "The dataset does not have the document."4 }
+
+=== Page 17 ===
+GET/api/v1/datasets/{dataset_id}/documents/{document_id}
+Downloads a document from a speciﬁed dataset.
+Request
+Method: GETURL: /api/v1/datasets/{dataset_id}/documents/{document_id}
+Headers:
+'Authorization: Bearer <YOUR_API_KEY>'
+Output:
+'{PATH_TO_THE_FILE}'
+Request example
+Request parameters
+dataset_id: (Path parameter)The associated dataset ID.
+documents_id: (Path parameter)The ID of the document to download.
+Response
+Success:
+Failure:
+List documents
+GET/api/v1/datasets/{dataset_id}/documents?page={page}&page_size={page_size}&orderby={orderby}&desc={desc}&keywords={keywords}&id={document_id}&name=
+{document_name}&create_time_from={timestamp}&create_time_to={timestamp}&suffix={file_suffix}&run={run_status}
+Lists documents in a speciﬁed dataset.
+Request
+Method: GETURL: /api/v1/datasets/{dataset_id}/documents?page={page}&page_size={page_size}&orderby={orderby}&desc={desc}&keywords={keywords}&id={document_id}&name=
+{document_name}&create_time_from={timestamp}&create_time_to={timestamp}&suffix={file_suffix}&run={run_status}
+Dark
+Light JavaScript
+1 curl --request GET \2      --url http://{address}/api/v1/datasets/{dataset_id}/documents/{document_id} \3      --header 'Authorization: Bearer <YOUR_API_KEY>' \4      --output ./ragflow.txt
+Dark
+Light JavaScript
+1 This is a test to verify the file download feature.
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "You do not own the dataset 7898da028a0511efbf750242ac1220005."4 }
+
+=== Page 18 ===
+Headers:
+'content-Type: application/json'
+'Authorization: Bearer <YOUR_API_KEY>'
+Request examples
+A basic request with pagination:
+Request parameters
+dataset_id: (Path parameter)The associated dataset ID.
+keywords: (Filter parameter), string
+The keywords used to match document titles.
+page: (Filter parameter), integer Speciﬁes the page on which the documents will be displayed. Defaults to 1.
+page_size: (Filter parameter), integer
+The maximum number of documents on each page. Defaults to 30.
+orderby: (Filter parameter), string
+The ﬁeld by which documents should be sorted. Available options:
+create_time (default)
+update_time
+desc: (Filter parameter), boolean
+Indicates whether the retrieved documents should be sorted in descending order. Defaults to true.
+id: (Filter parameter), string
+The ID of the document to retrieve.
+create_time_from: (Filter parameter), integer
+Unix timestamp for ﬁltering documents created after this time. 0 means no ﬁlter. Defaults to 0.
+create_time_to: (Filter parameter), integer
+Unix timestamp for ﬁltering documents created before this time. 0 means no ﬁlter. Defaults to 0.
+suffix: (Filter parameter), array[string]
+Filter by ﬁle suﬃx. Supports multiple values, e.g., pdf, txt, and docx. Defaults to all suﬃxes.
+run: (Filter parameter), array[string]
+Filter by document processing status. Supports numeric, text, and mixed formats:Numeric format: ["0", "1", "2", "3", "4"]
+Text format: [UNSTART, RUNNING, CANCEL, DONE, FAIL]
+Mixed format: [UNSTART, 1, DONE] (mixing numeric and text formats)Status mapping:
+0 / UNSTART: Document not yet processed
+1 / RUNNING: Document is currently being processed
+2 / CANCEL: Document processing was cancelled
+3 / DONE: Document processing completed successfully
+4 / FAIL: Document processing failedDefaults to all statuses.
+Usage examples
+A request with multiple ﬁltering parameters
+Response
+Dark
+Light JavaScript
+1 curl --request GET \2      --url http://{address}/api/v1/datasets/{dataset_id}/documents?page=1&page_size=10 \3      --header 'Authorization: Bearer <YOUR_API_KEY>'
+Dark
+Light JavaScript
+1 curl --request GET \2      --url 'http://{address}/api/v1/datasets/{dataset_id}/documents?suffix=pdf&run=DONE&page=1&page_size=10' \3      --header 'Authorization: Bearer <YOUR_API_KEY>'
+
+=== Page 19 ===
+Success:
+Failure:
+Delete documents
+DELETE/api/v1/datasets/{dataset_id}/documents
+Deletes documents by ID.
+Request
+Method: DELETEURL: /api/v1/datasets/{dataset_id}/documents
+Headers:
+'Content-Type: application/json'
+'Authorization: Bearer <YOUR_API_KEY>'
+Body:
+"ids": list[string]
+Request example
+Dark
+Light JavaScript
+1 {2     "code": 0,3     "data": {4         "docs": [5             {6                 "chunk_count": 0,7                 "create_date": "Mon, 14 Oct 2024 09:11:01 GMT",8                 "create_time": 1728897061948,9                 "created_by": "69736c5e723611efb51b0242ac120007",10                 "id": "3bcfbf8a8a0c11ef8aba0242ac120006",11                 "knowledgebase_id": "7898da028a0511efbf750242ac120005",12                 "location": "Test_2.txt",13                 "name": "Test_2.txt",14                 "parser_config": {15                     "chunk_token_count": 128,16                     "delimiter": "\n",17                     "layout_recognize": true,18                     "task_page_size": 1219                 },20                 "chunk_method": "naive",21                 "process_begin_at": null,22                 "process_duration": 0.0,23                 "progress": 0.0,24                 "progress_msg": "",25                 "run": "UNSTART",26                 "size": 7,27                 "source_type": "local",28                 "status": "1",29                 "thumbnail": null,30                 "token_count": 0,31                 "type": "doc",32                 "update_date": "Mon, 14 Oct 2024 09:11:01 GMT",33                 "update_time": 172889706194834             }35         ],36         "total_datasets": 137     }38 }
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "You don't own the dataset 7898da028a0511efbf750242ac1220005. "4 }
+Dark
+Light JavaScript
+
+=== Page 20 ===
+Request parameters
+dataset_id: (Path parameter)The associated dataset ID.
+"ids": (Body parameter), list[string]
+The IDs of the documents to delete. If it is not speciﬁed, all documents in the speciﬁed dataset will be deleted.
+Response
+Success:
+Failure:
+Parse documents
+POST/api/v1/datasets/{dataset_id}/chunks
+Parses documents in a speciﬁed dataset.
+Request
+Method: POSTURL: /api/v1/datasets/{dataset_id}/chunks
+Headers:
+'content-Type: application/json'
+'Authorization: Bearer <YOUR_API_KEY>'
+Body:
+"document_ids": list[string]
+Request example
+1 curl --request DELETE \2      --url http://{address}/api/v1/datasets/{dataset_id}/documents \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --data '6      {7           "ids": ["id_1","id_2"]8      }'
+Dark
+Light JavaScript
+1 {2     "code": 03 }.
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "You do not own the dataset 7898da028a0511efbf750242ac1220005."4 }
+Dark
+Light JavaScript
+1 curl --request POST \2      --url http://{address}/api/v1/datasets/{dataset_id}/chunks \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --data '
+
+=== Page 21 ===
+Request parameters
+dataset_id: (Path parameter)The dataset ID.
+"document_ids": (Body parameter), list[string], RequiredThe IDs of the documents to parse.
+Response
+Success:
+Failure:
+Stop parsing documents
+DELETE/api/v1/datasets/{dataset_id}/chunks
+Stops parsing speciﬁed documents.
+Request
+Method: DELETEURL: /api/v1/datasets/{dataset_id}/chunks
+Headers:
+'content-Type: application/json'
+'Authorization: Bearer <YOUR_API_KEY>'
+Body:
+"document_ids": list[string]
+Request example
+Request parameters
+6      {7           "document_ids": ["97a5f1c2759811efaa500242ac120004","97ad64b6759811ef9fc30242ac120004"]8      }'
+Dark
+Light JavaScript
+1 {2     "code": 03 }
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "`document_ids` is required"4 }
+Dark
+Light JavaScript
+1 curl --request DELETE \2      --url http://{address}/api/v1/datasets/{dataset_id}/chunks \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --data '6      {7           "document_ids": ["97a5f1c2759811efaa500242ac120004","97ad64b6759811ef9fc30242ac120004"]8      }'
+
+=== Page 22 ===
+dataset_id: (Path parameter)The associated dataset ID.
+"document_ids": (Body parameter), list[string], RequiredThe IDs of the documents for which the parsing should be stopped.
+Response
+Success:
+Failure:
+CHUNK MANAGEMENT WITHIN DATASET
+Add chunk
+POST/api/v1/datasets/{dataset_id}/documents/{document_id}/chunks
+Adds a chunk to a speciﬁed document in a speciﬁed dataset.
+Request
+Method: POSTURL: /api/v1/datasets/{dataset_id}/documents/{document_id}/chunks
+Headers:
+'content-Type: application/json'
+'Authorization: Bearer <YOUR_API_KEY>'
+Body:
+"content": string
+"important_keywords": list[string]
+Request example
+Request parameters
+Dark
+Light JavaScript
+1 {2     "code": 03 }
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "`document_ids` is required"4 }
+Dark
+Light JavaScript
+1 curl --request POST \2      --url http://{address}/api/v1/datasets/{dataset_id}/documents/{document_id}/chunks \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --data '6      {7           "content": "<CHUNK_CONTENT_HERE>"8      }'
+
+=== Page 23 ===
+dataset_id: (Path parameter)The associated dataset ID.
+document_ids: (Path parameter)The associated document ID.
+"content": (Body parameter), string, RequiredThe text content of the chunk.
+"important_keywords(Body parameter), list[string]
+The key terms or phrases to tag with the chunk.
+"questions"(Body parameter), list[string] If there is a given question, the embedded chunks will be based on them
+Response
+Success:
+Failure:
+List chunks
+GET/api/v1/datasets/{dataset_id}/documents/{document_id}/chunks?keywords={keywords}&page={page}&page_size={page_size}&id={id}
+Lists chunks in a speciﬁed document.
+Request
+Method: GETURL: /api/v1/datasets/{dataset_id}/documents/{document_id}/chunks?keywords={keywords}&page={page}&page_size={page_size}&id={chunk_id}
+Headers:
+'Authorization: Bearer <YOUR_API_KEY>'
+Request example
+Dark
+Light JavaScript
+1 {2     "code": 0,3     "data": {4         "chunk": {5             "content": "who are you",6             "create_time": "2024-12-30 16:59:55",7             "create_timestamp": 1735549195.969164,8             "dataset_id": "72f36e1ebdf411efb7250242ac120006",9             "document_id": "61d68474be0111ef98dd0242ac120006",10             "id": "12ccdc56e59837e5",11             "important_keywords": [],12             "questions": []13         }14     }15 }
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "`content` is required"4 }
+ 
+Dark
+Light JavaScript
+1 curl --request GET \2      --url http://{address}/api/v1/datasets/{dataset_id}/documents/{document_id}/chunks?keywords={keywords}&page={page}&page_size={page_size}&id={chunk3      --header 'Authorization: Bearer <YOUR_API_KEY>'
+
+=== Page 24 ===
+Request parameters
+dataset_id: (Path parameter)The associated dataset ID.
+document_id: (Path parameter)The associated document ID.
+keywords(Filter parameter), string
+The keywords used to match chunk content.
+page(Filter parameter), integer
+Speciﬁes the page on which the chunks will be displayed. Defaults to 1.
+page_size(Filter parameter), integer
+The maximum number of chunks on each page. Defaults to 1024.
+id(Filter parameter), string
+The ID of the chunk to retrieve.
+Response
+Success:
+Failure:
+Dark
+Light JavaScript
+1 {2     "code": 0,3     "data": {4         "chunks": [5             {6                 "available": true,7                 "content": "This is a test content.",8                 "docnm_kwd": "1.txt",9                 "document_id": "b330ec2e91ec11efbc510242ac120004",10                 "id": "b48c170e90f70af998485c1065490726",11                 "image_id": "",12                 "important_keywords": "",13                 "positions": [14                     ""15                 ]16             }17         ],18         "doc": {19             "chunk_count": 1,20             "chunk_method": "naive",21             "create_date": "Thu, 24 Oct 2024 09:45:27 GMT",22             "create_time": 1729763127646,23             "created_by": "69736c5e723611efb51b0242ac120007",24             "dataset_id": "527fa74891e811ef9c650242ac120006",25             "id": "b330ec2e91ec11efbc510242ac120004",26             "location": "1.txt",27             "name": "1.txt",28             "parser_config": {29                 "chunk_token_num": 128,30                 "delimiter": "\\n",31                 "html4excel": false,32                 "layout_recognize": true,33                 "raptor": {34                     "use_raptor": false35                 }36             },37             "process_begin_at": "Thu, 24 Oct 2024 09:56:44 GMT",38             "process_duration": 0.54213,39             "progress": 0.0,40             "progress_msg": "Task dispatched...",41             "run": "2",42             "size": 17966,43             "source_type": "local",44             "status": "1",45             "thumbnail": "",46             "token_count": 8,47             "type": "doc",48             "update_date": "Thu, 24 Oct 2024 11:03:15 GMT",49             "update_time": 172976779572150         },51         "total": 152     }53 }
+Dark
+Light JavaScript
+
+=== Page 25 ===
+Delete chunks
+DELETE/api/v1/datasets/{dataset_id}/documents/{document_id}/chunks
+Deletes chunks by ID.
+Request
+Method: DELETEURL: /api/v1/datasets/{dataset_id}/documents/{document_id}/chunks
+Headers:
+'content-Type: application/json'
+'Authorization: Bearer <YOUR_API_KEY>'
+Body:
+"chunk_ids": list[string]
+Request example
+Request parameters
+dataset_id: (Path parameter)The associated dataset ID.
+document_ids: (Path parameter)The associated document ID.
+"chunk_ids": (Body parameter), list[string]
+The IDs of the chunks to delete. If it is not speciﬁed, all chunks of the speciﬁed document will be deleted.
+Response
+Success:
+Failure:
+1 {2     "code": 102,3     "message": "You don't own the document 5c5999ec7be811ef9cab0242ac12000e5."4 }
+Dark
+Light JavaScript
+1 curl --request DELETE \2      --url http://{address}/api/v1/datasets/{dataset_id}/documents/{document_id}/chunks \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --data '6      {7           "chunk_ids": ["test_1", "test_2"]8      }'
+Dark
+Light JavaScript
+1 {2     "code": 03 }
+Dark
+Light JavaScript
+1 {2     "code": 102,
+
+=== Page 26 ===
+Update chunk
+PUT/api/v1/datasets/{dataset_id}/documents/{document_id}/chunks/{chunk_id}
+Updates content or conﬁgurations for a speciﬁed chunk.
+Request
+Method: PUTURL: /api/v1/datasets/{dataset_id}/documents/{document_id}/chunks/{chunk_id}
+Headers:
+'content-Type: application/json'
+'Authorization: Bearer <YOUR_API_KEY>'
+Body:
+"content": string
+"important_keywords": list[string]
+"available": boolean
+Request example
+Request parameters
+dataset_id: (Path parameter)The associated dataset ID.
+document_ids: (Path parameter)The associated document ID.
+chunk_id: (Path parameter)The ID of the chunk to update.
+"content": (Body parameter), string
+The text content of the chunk.
+"important_keywords": (Body parameter), list[string]
+A list of key terms or phrases to tag with the chunk.
+"available": (Body parameter) boolean
+The chunk's availability status in the dataset. Value options:
+true: Available (default)
+false: Unavailable
+Response
+Success:
+Failure:
+3     "message": "`chunk_ids` is required"4 }
+Dark
+Light JavaScript
+1 curl --request PUT \2      --url http://{address}/api/v1/datasets/{dataset_id}/documents/{document_id}/chunks/{chunk_id} \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --data '6      {   7           "content": "ragflow123",  8           "important_keywords": []  9      }'
+Dark
+Light JavaScript
+1 {2     "code": 03 }
+
+=== Page 27 ===
+Retrieve chunks
+POST/api/v1/retrieval
+Retrieves chunks from speciﬁed datasets.
+Request
+Method: POSTURL: /api/v1/retrieval
+Headers:
+'content-Type: application/json'
+'Authorization: Bearer <YOUR_API_KEY>'
+Body:
+"question": string
+"dataset_ids": list[string]
+"document_ids": list[string]
+"page": integer
+"page_size": integer
+"similarity_threshold": float
+"vector_similarity_weight": float
+"top_k": integer
+"rerank_id": string
+"keyword": boolean
+"highlight": boolean
+"cross_languages": list[string]
+"metadata_condition": object
+Request example
+Request parameter
+"question": (Body parameter), string, RequiredThe user query or query keywords.
+"dataset_ids": (Body parameter) list[string]
+The IDs of the datasets to search. If you do not set this argument, ensure that you set "document_ids".
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "Can't find this chunk 29a2d9987e16ba331fb4d7d30d99b71d2"4 }
+Dark
+Light JavaScript
+1 curl --request POST \2      --url http://{address}/api/v1/retrieval \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --data '6      {7           "question": "What is advantage of ragflow?",8           "dataset_ids": ["b2a62730759d11ef987d0242ac120004"],9           "document_ids": ["77df9ef4759a11ef8bdd0242ac120004"],10           "metadata_condition": {11             "conditions": [12               {13                 "name": "author",14                 "comparison_operator": "=",15                 "value": "Toby"16               },17               {18                 "name": "url",19                 "comparison_operator": "not contains",20                 "value": "amd"21               }22             ]23           }24      }'
+
+=== Page 28 ===
+"document_ids": (Body parameter), list[string]
+The IDs of the documents to search. Ensure that all selected documents use the same embedding model. Otherwise, an error will occur. If you donot set this argument, ensure that you set "dataset_ids".
+"page": (Body parameter), integer
+Speciﬁes the page on which the chunks will be displayed. Defaults to 1.
+"page_size": (Body parameter)The maximum number of chunks on each page. Defaults to 30.
+"similarity_threshold": (Body parameter)The minimum similarity score. Defaults to 0.2.
+"vector_similarity_weight": (Body parameter), float
+The weight of vector cosine similarity. Defaults to 0.3. If x represents the weight of vector cosine similarity, then (1 - x) is the term similarity weight.
+"top_k": (Body parameter), integer
+The number of chunks engaged in vector cosine computation. Defaults to 1024.
+"rerank_id": (Body parameter), integer
+The ID of the rerank model.
+"keyword": (Body parameter), boolean
+Indicates whether to enable keyword-based matching:
+true: Enable keyword-based matching.
+false: Disable keyword-based matching (default).
+"highlight": (Body parameter), boolean
+Speciﬁes whether to enable highlighting of matched terms in the results:
+true: Enable highlighting of matched terms.
+false: Disable highlighting of matched terms (default).
+"cross_languages": (Body parameter) list[string]
+The languages that should be translated into, in order to achieve keywords retrievals in diﬀerent languages.
+"metadata_condition": (Body parameter), object
+The metadata condition used for ﬁltering chunks:
+"conditions": (Body parameter), array
+A list of metadata ﬁlter conditions.
+"name": string - The metadata ﬁeld name to ﬁlter by, e.g., "author", "company", "url". Ensure this parameter before use. See Set metadata fordetails.
+comparison_operator: string - The comparison operator. Can be one of:
+"contains"
+"not contains"
+"start with"
+"empty"
+"not empty"
+"="
+"≠"
+">"
+"<"
+"≥"
+"≤"
+"value": string - The value to compare.
+Response
+Success:
+Dark
+Light JavaScript
+1 {2     "code": 0,3     "data": {4         "chunks": [5             {6                 "content": "ragflow content",7                 "content_ltks": "ragflow content",8                 "document_id": "5c5999ec7be811ef9cab0242ac120005",9                 "document_keyword": "1.txt",10                 "highlight": "<em>ragflow</em> content",11                 "id": "d78435d142bd5cf6704da62c778795c5",12                 "image_id": "",13                 "important_keywords": [14                     ""15                 ],16                 "kb_id": "c7ee74067a2c11efb21c0242ac120006",17                 "positions": [18                     ""19                 ],20                 "similarity": 0.9669436601210759,21                 "term_similarity": 1.0,22                 "vector_similarity": 0.889812200403586423             }
+
+=== Page 29 ===
+Failure:
+CHAT ASSISTANT MANAGEMENT
+Create chat assistant
+POST/api/v1/chats
+Creates a chat assistant.
+Request
+Method: POSTURL: /api/v1/chats
+Headers:
+'content-Type: application/json'
+'Authorization: Bearer <YOUR_API_KEY>'
+Body:
+"name": string
+"avatar": string
+"dataset_ids": list[string]
+"llm": object
+"prompt": object
+Request example
+Request parameters
+"name": (Body parameter), string, RequiredThe name of the chat assistant.
+"avatar": (Body parameter), string
+Base64 encoding of the avatar.
+"dataset_ids": (Body parameter), list[string]
+The IDs of the associated datasets.
+"llm": (Body parameter), object
+The LLM settings for the chat assistant to create. If it is not explicitly set, a JSON object with the following values will be generated as the default.An llm JSON object contains the following attributes:
+24         ],25         "doc_aggs": [26             {27                 "count": 1,28                 "doc_id": "5c5999ec7be811ef9cab0242ac120005",29                 "doc_name": "1.txt"30             }31         ],32         "total": 133     }34 }
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "`datasets` is required."4 }
+Dark
+Light JavaScript
+1 curl --request POST \2      --url http://{address}/api/v1/chats \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --data '{6     "dataset_ids": ["0b2cbc8c877f11ef89070242ac120005"],7     "name":"new_chat_1"8 }'
+
+=== Page 30 ===
+"model_name", string
+The chat model name. If not set, the user's default chat model will be used.
+"temperature": float
+Controls the randomness of the model's predictions. A lower temperature results in more conservative responses, while a highertemperature yields more creative and diverse responses. Defaults to 0.1.
+"top_p": float
+Also known as “nucleus sampling”, this parameter sets a threshold to select a smaller set of words to sample from. It focuses on the mostlikely words, cutting oﬀ the less probable ones. Defaults to 0.3
+"presence_penalty": float
+This discourages the model from repeating the same information by penalizing words that have already appeared in the conversation.Defaults to 0.4.
+"frequency penalty": float
+Similar to the presence penalty, this reduces the model’s tendency to repeat the same words frequently. Defaults to 0.7.
+"prompt": (Body parameter), object
+Instructions for the LLM to follow. If it is not explicitly set, a JSON object with the following values will be generated as the default. A prompt JSONobject contains the following attributes:
+"similarity_threshold": float RAGFlow employs either a combination of weighted keyword similarity and weighted vector cosine similarity, or acombination of weighted keyword similarity and weighted reranking score during retrieval. This argument sets the threshold for similaritiesbetween the user query and chunks. If a similarity score falls below this threshold, the corresponding chunk will be excluded from theresults. The default value is 0.2.
+"keywords_similarity_weight": float This argument sets the weight of keyword similarity in the hybrid similarity score with vector cosinesimilarity or reranking model similarity. By adjusting this weight, you can control the inﬂuence of keyword similarity in relation to othersimilarity measures. The default value is 0.7.
+"top_n": int This argument speciﬁes the number of top chunks with similarity scores above the similarity_threshold that are fed to the LLM. TheLLM will only access these 'top N' chunks. The default value is 6.
+"variables": object[] This argument lists the variables to use in the 'System' ﬁeld of Chat Conﬁgurations. Note that:
+"knowledge" is a reserved variable, which represents the retrieved chunks.All the variables in 'System' should be curly bracketed.The default value is [{"key": "knowledge", "optional": true}].
+"rerank_model": string If it is not speciﬁed, vector cosine similarity will be used; otherwise, reranking score will be used.
+top_k: int Refers to the process of reordering or selecting the top-k items from a list or set based on a speciﬁc ranking criterion. Default to1024.
+"empty_response": string If nothing is retrieved in the dataset for the user's question, this will be used as the response. To allow the LLM toimprovise when nothing is found, leave this blank.
+"opener": string The opening greeting for the user. Defaults to "Hi! I am your assistant, can I help you?".
+"show_quote: boolean Indicates whether the source of text should be displayed. Defaults to true.
+"prompt": string The prompt content.
+Response
+Success:
+Dark
+Light JavaScript
+1 {2     "code": 0,3     "data": {4         "avatar": "",5         "create_date": "Thu, 24 Oct 2024 11:18:29 GMT",6         "create_time": 1729768709023,7         "dataset_ids": [8             "527fa74891e811ef9c650242ac120006"9         ],10         "description": "A helpful Assistant",11         "do_refer": "1",12         "id": "b1f2f15691f911ef81180242ac120003",13         "language": "English",14         "llm": {15             "frequency_penalty": 0.7,16             "model_name": "qwen-plus@Tongyi-Qianwen",17             "presence_penalty": 0.4,18             "temperature": 0.1,19             "top_p": 0.320         },21         "name": "12234",22         "prompt": {23             "empty_response": "Sorry! No relevant content was found in the knowledge base!",24             "keywords_similarity_weight": 0.3,25             "opener": "Hi! I'm your assistant. What can I do for you?",26             "prompt": "You are an intelligent assistant. Please summarize the content of the knowledge base to answer the question. Please list the dat27             "rerank_model": "",28             "similarity_threshold": 0.2,29             "top_n": 6,30             "variables": [31                 {32                     "key": "knowledge",33                     "optional": false34                 }
+
+=== Page 31 ===
+Failure:
+Update chat assistant
+PUT/api/v1/chats/{chat_id}
+Updates conﬁgurations for a speciﬁed chat assistant.
+Request
+Method: PUTURL: /api/v1/chats/{chat_id}
+Headers:
+'content-Type: application/json'
+'Authorization: Bearer <YOUR_API_KEY>'
+Body:
+"name": string
+"avatar": string
+"dataset_ids": list[string]
+"llm": object
+"prompt": object
+Request example
+Parameters
+chat_id: (Path parameter)The ID of the chat assistant to update.
+"name": (Body parameter), string, RequiredThe revised name of the chat assistant.
+"avatar": (Body parameter), string
+Base64 encoding of the avatar.
+"dataset_ids": (Body parameter), list[string]
+The IDs of the associated datasets.
+"llm": (Body parameter), object
+The LLM settings for the chat assistant to create. If it is not explicitly set, a dictionary with the following values will be generated as the default. An
+llm object contains the following attributes:
+ 
+35             ]36         },37         "prompt_type": "simple",38         "status": "1",39         "tenant_id": "69736c5e723611efb51b0242ac120007",40         "top_k": 1024,41         "update_date": "Thu, 24 Oct 2024 11:18:29 GMT",42         "update_time": 172976870902343     }44 }
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "Duplicated chat name in creating dataset."4 }
+Dark
+Light JavaScript
+1 curl --request PUT \2      --url http://{address}/api/v1/chats/{chat_id} \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --data '6      {7           "name":"Test"8      }'
+
+=== Page 32 ===
+"model_name", string
+The chat model name. If not set, the user's default chat model will be used.
+"temperature": float
+Controls the randomness of the model's predictions. A lower temperature results in more conservative responses, while a highertemperature yields more creative and diverse responses. Defaults to 0.1.
+"top_p": float
+Also known as “nucleus sampling”, this parameter sets a threshold to select a smaller set of words to sample from. It focuses on the mostlikely words, cutting oﬀ the less probable ones. Defaults to 0.3
+"presence_penalty": float
+This discourages the model from repeating the same information by penalizing words that have already appeared in the conversation.Defaults to 0.2.
+"frequency penalty": float
+Similar to the presence penalty, this reduces the model’s tendency to repeat the same words frequently. Defaults to 0.7.
+"prompt": (Body parameter), object
+Instructions for the LLM to follow. A prompt object contains the following attributes:
+"similarity_threshold": float RAGFlow employs either a combination of weighted keyword similarity and weighted vector cosine similarity, or acombination of weighted keyword similarity and weighted rerank score during retrieval. This argument sets the threshold for similaritiesbetween the user query and chunks. If a similarity score falls below this threshold, the corresponding chunk will be excluded from theresults. The default value is 0.2.
+"keywords_similarity_weight": float This argument sets the weight of keyword similarity in the hybrid similarity score with vector cosinesimilarity or reranking model similarity. By adjusting this weight, you can control the inﬂuence of keyword similarity in relation to othersimilarity measures. The default value is 0.7.
+"top_n": int This argument speciﬁes the number of top chunks with similarity scores above the similarity_threshold that are fed to the LLM. TheLLM will only access these 'top N' chunks. The default value is 8.
+"variables": object[] This argument lists the variables to use in the 'System' ﬁeld of Chat Conﬁgurations. Note that:
+"knowledge" is a reserved variable, which represents the retrieved chunks.All the variables in 'System' should be curly bracketed.The default value is [{"key": "knowledge", "optional": true}]
+"rerank_model": string If it is not speciﬁed, vector cosine similarity will be used; otherwise, reranking score will be used.
+"empty_response": string If nothing is retrieved in the dataset for the user's question, this will be used as the response. To allow the LLM toimprovise when nothing is found, leave this blank.
+"opener": string The opening greeting for the user. Defaults to "Hi! I am your assistant, can I help you?".
+"show_quote: boolean Indicates whether the source of text should be displayed. Defaults to true.
+"prompt": string The prompt content.
+Response
+Success:
+Failure:
+Delete chat assistants
+DELETE/api/v1/chats
+Deletes chat assistants by ID.
+Request
+Dark
+Light JavaScript
+1 {2     "code": 03 }
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "Duplicated chat name in updating dataset."4 }
+
+=== Page 33 ===
+Method: DELETEURL: /api/v1/chats
+Headers:
+'content-Type: application/json'
+'Authorization: Bearer <YOUR_API_KEY>'
+Body:
+"ids": list[string]
+Request example
+Request parameters
+"ids": (Body parameter), list[string]
+The IDs of the chat assistants to delete. If it is not speciﬁed, all chat assistants in the system will be deleted.
+Response
+Success:
+Failure:
+List chat assistants
+GET/api/v1/chats?page={page}&page_size={page_size}&orderby={orderby}&desc={desc}&name={chat_name}&id={chat_id}
+Lists chat assistants.
+Request
+Method: GETURL: /api/v1/chats?page={page}&page_size={page_size}&orderby={orderby}&desc={desc}&name={chat_name}&id={chat_id}
+Headers:
+'Authorization: Bearer <YOUR_API_KEY>'
+Request example
+Dark
+Light JavaScript
+1 curl --request DELETE \2      --url http://{address}/api/v1/chats \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --data '6      {7           "ids": ["test_1", "test_2"]8      }'
+Dark
+Light JavaScript
+1 {2     "code": 03 }
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "ids are required"4 }
+
+=== Page 34 ===
+Request parameters
+page: (Filter parameter), integer
+Speciﬁes the page on which the chat assistants will be displayed. Defaults to 1.
+page_size: (Filter parameter), integer
+The number of chat assistants on each page. Defaults to 30.
+orderby: (Filter parameter), string
+The attribute by which the results are sorted. Available options:
+create_time (default)
+update_time
+desc: (Filter parameter), boolean
+Indicates whether the retrieved chat assistants should be sorted in descending order. Defaults to true.
+id: (Filter parameter), string
+The ID of the chat assistant to retrieve.
+name: (Filter parameter), string
+The name of the chat assistant to retrieve.
+Response
+Success:
+Failure:
+Dark
+Light JavaScript
+1 curl --request GET \2      --url http://{address}/api/v1/chats?page={page}&page_size={page_size}&orderby={orderby}&desc={desc}&name={chat_name}&id={chat_id} \3      --header 'Authorization: Bearer <YOUR_API_KEY>'
+ 
+Dark
+Light JavaScript
+1 {2     "code": 0,3     "data": [4         {5             "avatar": "",6             "create_date": "Fri, 18 Oct 2024 06:20:06 GMT",7             "create_time": 1729232406637,8             "description": "A helpful Assistant",9             "do_refer": "1",10             "id": "04d0d8e28d1911efa3630242ac120006",11             "dataset_ids": ["527fa74891e811ef9c650242ac120006"],12             "language": "English",13             "llm": {14                 "frequency_penalty": 0.7,15                 "model_name": "qwen-plus@Tongyi-Qianwen",16                 "presence_penalty": 0.4,17                 "temperature": 0.1,18                 "top_p": 0.319             },20             "name": "13243",21             "prompt": {22                 "empty_response": "Sorry! No relevant content was found in the knowledge base!",23                 "keywords_similarity_weight": 0.3,24                 "opener": "Hi! I'm your assistant. What can I do for you?",25                 "prompt": "You are an intelligent assistant. Please summarize the content of the knowledge base to answer the question. Please list the 26                 "rerank_model": "",27                 "similarity_threshold": 0.2,28                 "top_n": 6,29                 "variables": [30                     {31                         "key": "knowledge",32                         "optional": false33                     }34                 ]35             },36             "prompt_type": "simple",37             "status": "1",38             "tenant_id": "69736c5e723611efb51b0242ac120007",39             "top_k": 1024,40             "update_date": "Fri, 18 Oct 2024 06:20:06 GMT",41             "update_time": 172923240663842         }43     ]44 }
+
+=== Page 35 ===
+SESSION MANAGEMENT
+Create session with chat assistant
+POST/api/v1/chats/{chat_id}/sessions
+Creates a session with a chat assistant.
+Request
+Method: POSTURL: /api/v1/chats/{chat_id}/sessions
+Headers:
+'content-Type: application/json'
+'Authorization: Bearer <YOUR_API_KEY>'
+Body:
+"name": string
+"user_id": string (optional)
+Request example
+Request parameters
+chat_id: (Path parameter)The ID of the associated chat assistant.
+"name": (Body parameter), string
+The name of the chat session to create.
+"user_id": (Body parameter), string
+Optional user-deﬁned ID.
+Response
+Success:
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "The chat doesn't exist"4 }
+Dark
+Light JavaScript
+1 curl --request POST \2      --url http://{address}/api/v1/chats/{chat_id}/sessions \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --data '6      {7           "name": "new session"8      }'
+Dark
+Light JavaScript
+1 {2     "code": 0,3     "data": {4         "chat_id": "2ca4b22e878011ef88fe0242ac120005",5         "create_date": "Fri, 11 Oct 2024 08:46:14 GMT",6         "create_time": 1728636374571,7         "id": "4606b4ec87ad11efbc4f0242ac120006",8         "messages": [
+
+=== Page 36 ===
+Failure:
+Update chat assistant's session
+PUT/api/v1/chats/{chat_id}/sessions/{session_id}
+Updates a session of a speciﬁed chat assistant.
+Request
+Method: PUTURL: /api/v1/chats/{chat_id}/sessions/{session_id}
+Headers:
+'content-Type: application/json'
+'Authorization: Bearer <YOUR_API_KEY>'
+Body:
+"name: string
+"user_id: string (optional)
+Request example
+Request Parameter
+chat_id: (Path parameter)The ID of the associated chat assistant.
+session_id: (Path parameter)The ID of the session to update.
+"name": (Body Parameter), string
+The revised name of the session.
+"user_id": (Body parameter), string
+Optional user-deﬁned ID.
+Response
+Success:
+9             {10                 "content": "Hi! I am your assistant, can I help you?",11                 "role": "assistant"12             }13         ],14         "name": "new session",15         "update_date": "Fri, 11 Oct 2024 08:46:14 GMT",16         "update_time": 172863637457117     }18 }
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "Name cannot be empty."4 }
+Dark
+Light JavaScript
+1 curl --request PUT \2      --url http://{address}/api/v1/chats/{chat_id}/sessions/{session_id} \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --data '6      {7           "name": "<REVISED_SESSION_NAME_HERE>"8      }'
+Dark
+
+=== Page 37 ===
+Failure:
+List chat assistant's sessions
+GET/api/v1/chats/{chat_id}/sessions?page={page}&page_size={page_size}&orderby={orderby}&desc={desc}&name={session_name}&id={session_id}
+Lists sessions associated with a speciﬁed chat assistant.
+Request
+Method: GETURL: /api/v1/chats/{chat_id}/sessions?page={page}&page_size={page_size}&orderby={orderby}&desc={desc}&name={session_name}&id={session_id}&user_id=
+{user_id}
+Headers:
+'Authorization: Bearer <YOUR_API_KEY>'
+Request example
+Request Parameters
+chat_id: (Path parameter)The ID of the associated chat assistant.
+page: (Filter parameter), integer
+Speciﬁes the page on which the sessions will be displayed. Defaults to 1.
+page_size: (Filter parameter), integer
+The number of sessions on each page. Defaults to 30.
+orderby: (Filter parameter), string
+The ﬁeld by which sessions should be sorted. Available options:
+create_time (default)
+update_time
+desc: (Filter parameter), boolean
+Indicates whether the retrieved sessions should be sorted in descending order. Defaults to true.
+name: (Filter parameter) string
+The name of the chat session to retrieve.
+id: (Filter parameter), string
+The ID of the chat session to retrieve.
+user_id: (Filter parameter), string
+The optional user-deﬁned ID passed in when creating session.
+Response
+Light JavaScript
+1 {2     "code": 03 }
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "Name cannot be empty."4 }
+ 
+Dark
+Light JavaScript
+1 curl --request GET \2      --url http://{address}/api/v1/chats/{chat_id}/sessions?page={page}&page_size={page_size}&orderby={orderby}&desc={desc}&name={session_name}&id={ses3      --header 'Authorization: Bearer <YOUR_API_KEY>'
+
+=== Page 38 ===
+Success:
+Failure:
+Delete chat assistant's sessions
+DELETE/api/v1/chats/{chat_id}/sessions
+Deletes sessions of a chat assistant by ID.
+Request
+Method: DELETEURL: /api/v1/chats/{chat_id}/sessions
+Headers:
+'content-Type: application/json'
+'Authorization: Bearer <YOUR_API_KEY>'
+Body:
+"ids": list[string]
+Request example
+Request Parameters
+Dark
+Light JavaScript
+1 {2     "code": 0,3     "data": [4         {5             "chat": "2ca4b22e878011ef88fe0242ac120005",6             "create_date": "Fri, 11 Oct 2024 08:46:43 GMT",7             "create_time": 1728636403974,8             "id": "578d541e87ad11ef96b90242ac120006",9             "messages": [10                 {11                     "content": "Hi! I am your assistant, can I help you?",12                     "role": "assistant"13                 }14             ],15             "name": "new session",16             "update_date": "Fri, 11 Oct 2024 08:46:43 GMT",17             "update_time": 172863640397418         }19     ]20 }
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "The session doesn't exist"4 }
+Dark
+Light JavaScript
+1 curl --request DELETE \2      --url http://{address}/api/v1/chats/{chat_id}/sessions \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --data '6      {7           "ids": ["test_1", "test_2"]8      }'
+
+=== Page 39 ===
+chat_id: (Path parameter)The ID of the associated chat assistant.
+"ids": (Body Parameter), list[string]
+The IDs of the sessions to delete. If it is not speciﬁed, all sessions associated with the speciﬁed chat assistant will be deleted.
+Response
+Success:
+Failure:
+Converse with chat assistant
+POST/api/v1/chats/{chat_id}/completions
+Asks a speciﬁed chat assistant a question to start an AI-powered conversation.
+:::tip NOTE
+In streaming mode, not all responses include a reference, as this depends on the system's judgement.
+In streaming mode, the last message is an empty message:
+:::
+Request
+Method: POSTURL: /api/v1/chats/{chat_id}/completions
+Headers:
+'content-Type: application/json'
+'Authorization: Bearer <YOUR_API_KEY>'
+Body:
+"question": string
+"stream": boolean
+"session_id": string (optional)
+"user_id: string (optional)
+Request example
+Dark
+Light JavaScript
+1 {2     "code": 03 }
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "The chat doesn't own the session"4 }
+Dark
+Light JavaScript
+1 data:2 {3   "code": 0,4   "data": true5 }
+
+=== Page 40 ===
+Request Parameters
+chat_id: (Path parameter)The ID of the associated chat assistant.
+"question": (Body Parameter), string, RequiredThe question to start an AI-powered conversation.
+"stream": (Body Parameter), boolean
+Indicates whether to output responses in a streaming way:
+true: Enable streaming (default).
+false: Disable streaming.
+"session_id": (Body Parameter)The ID of session. If it is not provided, a new session will be generated.
+"user_id": (Body parameter), string
+The optional user-deﬁned ID. Valid only when no session_id is provided.
+Response
+Success without session_id:
+Success with session_id:
+Dark
+Light JavaScript
+1 curl --request POST \2      --url http://{address}/api/v1/chats/{chat_id}/completions \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --data-binary '6      {7      }'
+Dark
+Light JavaScript
+1 curl --request POST \2      --url http://{address}/api/v1/chats/{chat_id}/completions \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --data-binary '6      {7           "question": "Who are you",8           "stream": true,9           "session_id":"9fa7691cb85c11ef9c5f0242ac120005"10      }'
+Dark
+Light JavaScript
+1 data:{2     "code": 0,3     "message": "",4     "data": {5         "answer": "Hi! I'm your assistant. What can I do for you?",6         "reference": {},7         "audio_binary": null,8         "id": null,9         "session_id": "b01eed84b85611efa0e90242ac120005"10     }11 }12 data:{13     "code": 0,14     "message": "",15     "data": true16 }
+Dark
+
+=== Page 41 ===
+Failure:
+Create session with agent
+:::danger DEPRECATED This method is deprecated and not recommended. You can still call it but be mindful that calling Converse with agent willautomatically generate a session ID for the associated agent. :::
+ 
+Light JavaScript
+1 data:{2     "code": 0,3     "data": {4         "answer": "I am an intelligent assistant designed to help answer questions by summarizing content from a",5         "reference": {},6         "audio_binary": null,7         "id": "a84c5dd4-97b4-4624-8c3b-974012c8000d",8         "session_id": "82b0ab2a9c1911ef9d870242ac120006"9     }10 }11 data:{12     "code": 0,13     "data": {14         "answer": "I am an intelligent assistant designed to help answer questions by summarizing content from a knowledge base. My responses are based 15         "reference": {},16         "audio_binary": null,17         "id": "a84c5dd4-97b4-4624-8c3b-974012c8000d",18         "session_id": "82b0ab2a9c1911ef9d870242ac120006"19     }20 }21 data:{22     "code": 0,23     "data": {24         "answer": "I am an intelligent assistant designed to help answer questions by summarizing content from a knowledge base. My responses are based 25         "reference": {},26         "audio_binary": null,27         "id": "a84c5dd4-97b4-4624-8c3b-974012c8000d",28         "session_id": "82b0ab2a9c1911ef9d870242ac120006"29     }30 }31 data:{32     "code": 0,33     "data": {34         "answer": "I am an intelligent assistant designed to help answer questions by summarizing content from a knowledge base ##0$$. My responses are 35         "reference": {36             "total": 1,37             "chunks": [38                 {39                     "id": "faf26c791128f2d5e821f822671063bd",40                     "content": "xxxxxxxx",41                     "document_id": "dd58f58e888511ef89c90242ac120006",42                     "document_name": "1.txt",43                     "dataset_id": "8e83e57a884611ef9d760242ac120006",44                     "image_id": "",45                     "url": null,46                     "similarity": 0.7,47                     "vector_similarity": 0.0,48                     "term_similarity": 1.0,49                     "doc_type": [],50                     "positions": [51                         ""52                     ]53                 }54             ],55             "doc_aggs": [56                 {57                     "doc_name": "1.txt",58                     "doc_id": "dd58f58e888511ef89c90242ac120006",59                     "count": 160                 }61             ]62         },63         "prompt": "xxxxxxxxxxx",64         "created_at": 1755055623.6401553,65         "id": "a84c5dd4-97b4-4624-8c3b-974012c8000d",66         "session_id": "82b0ab2a9c1911ef9d870242ac120006"67     }68 }69 data:{70     "code": 0,71     "data": true72 }
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "Please input your question."4 }
+
+=== Page 42 ===
+POST/api/v1/agents/{agent_id}/sessions
+Creates a session with an agent.
+Request
+Method: POSTURL: /api/v1/agents/{agent_id}/sessions?user_id={user_id}
+Headers:`'content-Type: application/json'
+'Authorization: Bearer <YOUR_API_KEY>'
+Body:the required parameters:str
+other parameters: The variables speciﬁed in the Begin component.
+Request example
+If the Begin component in your agent does not take required parameters:
+Request parameters
+agent_id: (Path parameter)The ID of the associated agent.
+user_id: (Filter parameter)The optional user-deﬁned ID for parsing docs (especially images) when creating a session while uploading ﬁles.
+Response
+Success:
+Dark
+Light JavaScript
+1 curl --request POST \2      --url http://{address}/api/v1/agents/{agent_id}/sessions \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --data '{6      }'
+Dark
+Light JavaScript
+1 {2     "code": 0,3     "data": {4         "agent_id": "dbb4ed366e8611f09690a55a6daec4ef",5         "dsl": {6             "components": {7                 "Message:EightyJobsAsk": {8                     "downstream": [],9                     "obj": {10                         "component_name": "Message",11                         "params": {12                             "content": [13                                 "{begin@var1}{begin@var2}"14                             ],15                             "debug_inputs": {},16                             "delay_after_error": 2.0,17                             "description": "",18                             "exception_default_value": null,19                             "exception_goto": null,20                             "exception_method": null,21                             "inputs": {},22                             "max_retries": 0,23                             "message_history_window_size": 22,24                             "outputs": {25                                 "content": {26                                     "type": "str",27                                     "value": null28                                 }29                             },30                             "stream": true31                         }32                     },33                     "upstream": [34                         "begin"35                     ]
+
+=== Page 43 ===
+36                 },37                 "begin": {38                     "downstream": [39                         "Message:EightyJobsAsk"40                     ],41                     "obj": {42                         "component_name": "Begin",43                         "params": {44                             "debug_inputs": {},45                             "delay_after_error": 2.0,46                             "description": "",47                             "enablePrologue": true,48                             "enable_tips": true,49                             "exception_default_value": null,50                             "exception_goto": null,51                             "exception_method": null,52                             "inputs": {53                                 "var1": {54                                     "name": "var1",55                                     "optional": false,56                                     "options": [],57                                     "type": "line",58                                     "value": null59                                 },60                                 "var2": {61                                     "name": "var2",62                                     "optional": false,63                                     "options": [],64                                     "type": "line",65                                     "value": null66                                 }67                             },68                             "max_retries": 0,69                             "message_history_window_size": 22,70                             "mode": "conversational",71                             "outputs": {},72                             "prologue": "Hi! I'm your assistant. What can I do for you?",73                             "tips": "Please fill in the form"74                         }75                     },76                     "upstream": []77                 }78             },79             "globals": {80                 "sys.conversation_turns": 0,81                 "sys.files": [],82                 "sys.query": "",83                 "sys.user_id": ""84             },85             "graph": {86                 "edges": [87                     {88                         "data": {89                             "isHovered": false90                         },91                         "id": "xy-edge__beginstart-Message:EightyJobsAskend",92                         "markerEnd": "logo",93                         "source": "begin",94                         "sourceHandle": "start",95                         "style": {96                             "stroke": "rgba(151, 154, 171, 1)",97                             "strokeWidth": 198                         },99                         "target": "Message:EightyJobsAsk",100                         "targetHandle": "end",101                         "type": "buttonEdge",102                         "zIndex": 1001103                     }104                 ],105                 "nodes": [106                     {107                         "data": {108                             "form": {109                                 "enablePrologue": true,110                                 "inputs": {111                                     "var1": {112                                         "name": "var1",113                                         "optional": false,114                                         "options": [],115                                         "type": "line"116                                     },117                                     "var2": {118                                         "name": "var2",119                                         "optional": false,120                                         "options": [],121                                         "type": "line"122                                     }123                                 },124                                 "mode": "conversational",125                                 "prologue": "Hi! I'm your assistant. What can I do for you?"126                             },127                             "label": "Begin",128                             "name": "begin"129                         },130                         "dragging": false,131                         "id": "begin",132                         "measured": {133                             "height": 112,134                             "width": 200135                         },136                         "position": {137                             "x": 270.64098070942583,138                             "y": -56.320928437811176139                         },140                         "selected": false,141                         "sourcePosition": "left",142                         "targetPosition": "right",143                         "type": "beginNode"144                     },145                     {146                         "data": {147                             "form": {
+
+=== Page 44 ===
+Failure:
+Converse with agent
+POST/api/v1/agents/{agent_id}/completions
+Asks a speciﬁed agent a question to start an AI-powered conversation.
+:::tip NOTE
+In streaming mode, not all responses include a reference, as this depends on the system's judgement.
+In streaming mode, the last message is an empty message:
+:::
+Request
+Method: POSTURL: /api/v1/agents/{agent_id}/completions
+Headers:
+'content-Type: application/json'
+'Authorization: Bearer <YOUR_API_KEY>'
+148                                 "content": [149                                     "{begin@var1}{begin@var2}"150                                 ]151                             },152                             "label": "Message",153                             "name": "Message_0"154                         },155                         "dragging": false,156                         "id": "Message:EightyJobsAsk",157                         "measured": {158                             "height": 57,159                             "width": 200160                         },161                         "position": {162                             "x": 279.5,163                             "y": 190164                         },165                         "selected": true,166                         "sourcePosition": "right",167                         "targetPosition": "left",168                         "type": "messageNode"169                     }170                 ]171             },172             "history": [],173             "memory": [],174             "messages": [],175             "path": [],176             "retrieval": [],177             "task_id": "dbb4ed366e8611f09690a55a6daec4ef"178         },179         "id": "0b02fe80780e11f084adcfdc3ed1d902",180         "message": [181             {182                 "content": "Hi! I'm your assistant. What can I do for you?",183                 "role": "assistant"184             }185         ],186         "source": "agent",187         "user_id": "c3fb861af27a11efa69751e139332ced"188     }189 }
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "Agent not found."4 }
+Dark
+Light JavaScript
+1 [DONE]
+
+=== Page 45 ===
+Body:
+"question": string
+"stream": boolean
+"session_id": string (optional)
+"inputs": object (optional)
+"user_id": string (optional)
+:::info IMPORTANT You can include custom parameters in the request body, but ﬁrst ensure they are deﬁned in the Begin component. :::
+Request example
+If the Begin component does not take parameters:
+If the Begin component takes parameters, include their values in the body of "inputs" as follows:
+The following code will execute the completion process
+Dark
+Light JavaScript
+1 curl --request POST \2      --url http://{address}/api/v1/agents/{agent_id}/completions \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --data-binary '6      {7         "question": "Hello",8         "stream": false,9      }'
+Dark
+Light JavaScript
+1 curl --request POST \2      --url http://{address}/api/v1/agents/{agent_id}/completions \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --data-binary '6     {7         "question": "Hello",8         "stream": false,9         "inputs": {10             "line_var": {11                 "type": "line",12                 "value": "I am line_var"13             },14             "int_var": {15                 "type": "integer",16                 "value": 117             },18             "paragraph_var": {19                 "type": "paragraph",20                 "value": "a\nb\nc"21             },22             "option_var": {23                 "type": "options",24                 "value": "option 2"25             },26             "boolean_var": {27                 "type": "boolean",28                 "value": true29             }30         }31     }'
+Dark
+Light JavaScript
+1 curl --request POST \2      --url http://{address}/api/v1/agents/{agent_id}/completions \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --data-binary '6      {7           "question": "Hello",8           "stream": true,
+
+=== Page 46 ===
+Request Parameters
+agent_id: (Path parameter), string
+The ID of the associated agent.
+"question": (Body Parameter), string, RequiredThe question to start an AI-powered conversation.
+"stream": (Body Parameter), boolean
+Indicates whether to output responses in a streaming way:
+true: Enable streaming (default).
+false: Disable streaming.
+"session_id": (Body Parameter)The ID of the session. If it is not provided, a new session will be generated.
+"inputs": (Body Parameter)Variables speciﬁed in the Begin component.
+"user_id": (Body parameter), string
+The optional user-deﬁned ID. Valid only when no session_id is provided.
+:::tip NOTE For now, this method does not support a ﬁle type input/variable. As a workaround, use the following to upload a ﬁle to an agent:
+http://{address}/v1/canvas/upload/{agent_id}
+You will get a corresponding ﬁle ID from its response body. :::
+Response
+success without session_id provided and with no variables speciﬁed in the Begin component:
+Stream:
+9           "session_id": "cb2f385cb86211efa36e0242ac120005"10      }'
+Dark
+Light JavaScript
+1 ...23 data: {4     "event": "message",5     "message_id": "cecdcb0e83dc11f0858253708ecb6573",6     "created_at": 1756364483,7     "task_id": "d1f79142831f11f09cc51795b9eb07c0",8     "data": {9         "content": " themes"10     },11     "session_id": "cd097ca083dc11f0858253708ecb6573"12 }1314 data: {15     "event": "message",16     "message_id": "cecdcb0e83dc11f0858253708ecb6573",17     "created_at": 1756364483,18     "task_id": "d1f79142831f11f09cc51795b9eb07c0",19     "data": {20         "content": "."21     },22     "session_id": "cd097ca083dc11f0858253708ecb6573"23 }2425 data: {26     "event": "message_end",27     "message_id": "cecdcb0e83dc11f0858253708ecb6573",28     "created_at": 1756364483,29     "task_id": "d1f79142831f11f09cc51795b9eb07c0",30     "data": {31         "reference": {32             "chunks": {33                 "20": {34                     "id": "4b8935ac0a22deb1",35                     "content": "```cd /usr/ports/editors/neovim/ && make install```## Android[Termux](https://github.com/termux/termux-app) offers a Ne36                     "document_id": "4bdd2ff65e1511f0907f09f583941b45",37                     "document_name": "INSTALL22.md",38                     "dataset_id": "456ce60c5e1511f0907f09f583941b45",39                     "image_id": "",40                     "positions": [41                         [42                             12,43                             11,44                             11,45                             11,46                             1147                         ]48                     ],49                     "url": null,50                     "similarity": 0.5705525104787287,51                     "vector_similarity": 0.7351750337624289,52                     "term_similarity": 0.5000000005,53                     "doc_type": ""54                 }55             },
+
+=== Page 47 ===
+Non-stream:
+ 
+56             "doc_aggs": {57                 "INSTALL22.md": {58                     "doc_name": "INSTALL22.md",59                     "doc_id": "4bdd2ff65e1511f0907f09f583941b45",60                     "count": 361                 },62                 "INSTALL.md": {63                     "doc_name": "INSTALL.md",64                     "doc_id": "4bd7fdd85e1511f0907f09f583941b45",65                     "count": 266                 },67                 "INSTALL(1).md": {68                     "doc_name": "INSTALL(1).md",69                     "doc_id": "4bdfb42e5e1511f0907f09f583941b45",70                     "count": 271                 },72                 "INSTALL3.md": {73                     "doc_name": "INSTALL3.md",74                     "doc_id": "4bdab5825e1511f0907f09f583941b45",75                     "count": 176                 }77             }78         }79     },80     "session_id": "cd097ca083dc11f0858253708ecb6573"81 }8283 data:[DONE]
+Dark
+Light JavaScript
+1 {2     "code": 0,3     "data": {4         "created_at": 1756363177,5         "data": {6             "content": "\nTo install Neovim, the process varies depending on your operating system:\n\n### For macOS:\nUsing Homebrew:\n```bash\nbrew i7             "created_at": 18129.044975627,8             "elapsed_time": 10.0157331670016,9             "inputs": {10                 "var1": {11                     "value": "I am var1"12                 },13                 "var2": {14                     "value": "I am var2"15                 }16             },17             "outputs": {18                 "_created_time": 18129.502422278,19                 "_elapsed_time": 0.00013378599760471843,20                 "content": "\nTo install Neovim, the process varies depending on your operating system:\n\n### For macOS:\nUsing Homebrew:\n```bash\nbr21             },22             "reference": {23                 "chunks": {24                     "20": {25                         "content": "```cd /usr/ports/editors/neovim/ && make install```## Android[Termux](https://github.com/termux/termux-app) offers 26                         "dataset_id": "456ce60c5e1511f0907f09f583941b45",27                         "doc_type": "",28                         "document_id": "4bdd2ff65e1511f0907f09f583941b45",29                         "document_name": "INSTALL22.md",30                         "id": "4b8935ac0a22deb1",31                         "image_id": "",32                         "positions": [33                             [34                                 12,35                                 11,36                                 11,37                                 11,38                                 1139                             ]40                         ],41                         "similarity": 0.5705525104787287,42                         "term_similarity": 0.5000000005,43                         "url": null,44                         "vector_similarity": 0.735175033762428945                     }46                 },47                 "doc_aggs": {48                     "INSTALL(1).md": {49                         "count": 2,50                         "doc_id": "4bdfb42e5e1511f0907f09f583941b45",51                         "doc_name": "INSTALL(1).md"52                     },53                     "INSTALL.md": {54                         "count": 2,55                         "doc_id": "4bd7fdd85e1511f0907f09f583941b45",56                         "doc_name": "INSTALL.md"57                     },58                     "INSTALL22.md": {59                         "count": 3,60                         "doc_id": "4bdd2ff65e1511f0907f09f583941b45",61                         "doc_name": "INSTALL22.md"62                     },63                     "INSTALL3.md": {64                         "count": 1,65                         "doc_id": "4bdab5825e1511f0907f09f583941b45",66                         "doc_name": "INSTALL3.md"
+
+=== Page 48 ===
+Success without session_id provided and with variables speciﬁed in the Begin component:
+Stream:
+Non-stream:
+ 
+67                     }68                 }69             }70         },71         "event": "workflow_finished",72         "message_id": "c4692a2683d911f0858253708ecb6573",73         "session_id": "c39f6f9c83d911f0858253708ecb6573",74         "task_id": "d1f79142831f11f09cc51795b9eb07c0"75     }76 }
+Dark
+Light JavaScript
+1 data:{2     "event": "message",3     "message_id": "0e273472783711f0806e1a6272e682d8",4     "created_at": 1755083830,5     "task_id": "99ee29d6783511f09c921a6272e682d8",6     "data": {7         "content": "Hello"8     },9     "session_id": "0e0d1542783711f0806e1a6272e682d8"10 }1112 data:{13     "event": "message",14     "message_id": "0e273472783711f0806e1a6272e682d8",15     "created_at": 1755083830,16     "task_id": "99ee29d6783511f09c921a6272e682d8",17     "data": {18         "content": "!"19     },20     "session_id": "0e0d1542783711f0806e1a6272e682d8"21 }2223 data:{24     "event": "message",25     "message_id": "0e273472783711f0806e1a6272e682d8",26     "created_at": 1755083830,27     "task_id": "99ee29d6783511f09c921a6272e682d8",28     "data": {29         "content": " How"30     },31     "session_id": "0e0d1542783711f0806e1a6272e682d8"32 }3334 ...3536 data:[DONE]
+Dark
+Light JavaScript
+1 {2     "code": 0,3     "data": {4         "created_at": 1755083779,5         "data": {6             "created_at": 547400.868004651,7             "elapsed_time": 3.5037803899031132,8             "inputs": {9                 "boolean_var": {10                     "type": "boolean",11                     "value": true12                 },13                 "int_var": {14                     "type": "integer",15                     "value": 116                 },17                 "line_var": {18                     "type": "line",19                     "value": "I am line_var"20                 },21                 "option_var": {22                     "type": "options",23                     "value": "option 2"24                 },25                 "paragraph_var": {26                     "type": "paragraph",27                     "value": "a\nb\nc"28                 }29             },
+
+=== Page 49 ===
+Success with variables speciﬁed in the Begin component:
+Stream:
+Non-stream:
+Failure:
+30             "outputs": {31                 "_created_time": 547400.869271305,32                 "_elapsed_time": 0.0001251999055966735,33                 "content": "Hello there! How can I assist you today?"34             }35         },36         "event": "workflow_finished",37         "message_id": "effdad8c783611f089261a6272e682d8",38         "session_id": "efe523b6783611f089261a6272e682d8",39         "task_id": "99ee29d6783511f09c921a6272e682d8"40     }41 }
+Dark
+Light JavaScript
+1 data:{2     "event": "message",3     "message_id": "5b62e790783711f0bc531a6272e682d8",4     "created_at": 1755083960,5     "task_id": "99ee29d6783511f09c921a6272e682d8",6     "data": {7         "content": "Hello"8     },9     "session_id": "979e450c781d11f095cb729e3aa55728"10 }1112 data:{13     "event": "message",14     "message_id": "5b62e790783711f0bc531a6272e682d8",15     "created_at": 1755083960,16     "task_id": "99ee29d6783511f09c921a6272e682d8",17     "data": {18         "content": "!"19     },20     "session_id": "979e450c781d11f095cb729e3aa55728"21 }2223 data:{24     "event": "message",25     "message_id": "5b62e790783711f0bc531a6272e682d8",26     "created_at": 1755083960,27     "task_id": "99ee29d6783511f09c921a6272e682d8",28     "data": {29         "content": " You"30     },31     "session_id": "979e450c781d11f095cb729e3aa55728"32 }3334 ...3536 data:[DONE]
+ 
+Dark
+Light JavaScript
+1 {2     "code": 0,3     "data": {4         "created_at": 1755084029,5         "data": {6             "created_at": 547650.750818867,7             "elapsed_time": 1.6227330720284954,8             "inputs": {},9             "outputs": {10                 "_created_time": 547650.752800839,11                 "_elapsed_time": 9.628792759031057e-05,12                 "content": "Hello! It appears you've sent another \"Hello\" without additional context. I'm here and ready to respond to any requests o13             }14         },15         "event": "workflow_finished",16         "message_id": "84eec534783711f08db41a6272e682d8",17         "session_id": "979e450c781d11f095cb729e3aa55728",18         "task_id": "99ee29d6783511f09c921a6272e682d8"19     }20 }
+
+=== Page 50 ===
+List agent sessions
+GET/api/v1/agents/{agent_id}/sessions?page={page}&page_size={page_size}&orderby={orderby}&desc={desc}&id={session_id}&user_id={user_id}&dsl={dsl}
+Lists sessions associated with a speciﬁed agent.
+Request
+Method: GETURL: /api/v1/agents/{agent_id}/sessions?page={page}&page_size={page_size}&orderby={orderby}&desc={desc}&id={session_id}
+Headers:
+'Authorization: Bearer <YOUR_API_KEY>'
+Request example
+Request Parameters
+agent_id: (Path parameter)The ID of the associated agent.
+page: (Filter parameter), integer
+Speciﬁes the page on which the sessions will be displayed. Defaults to 1.
+page_size: (Filter parameter), integer
+The number of sessions on each page. Defaults to 30.
+orderby: (Filter parameter), string
+The ﬁeld by which sessions should be sorted. Available options:
+create_time (default)
+update_time
+desc: (Filter parameter), boolean
+Indicates whether the retrieved sessions should be sorted in descending order. Defaults to true.
+id: (Filter parameter), string
+The ID of the agent session to retrieve.
+user_id: (Filter parameter), string
+The optional user-deﬁned ID passed in when creating session.
+dsl: (Filter parameter), boolean
+Indicates whether to include the dsl ﬁeld of the sessions in the response. Defaults to true.
+Response
+Success:
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "`question` is required."4 }
+ 
+Dark
+Light JavaScript
+1 curl --request GET \2      --url http://{address}/api/v1/agents/{agent_id}/sessions?page={page}&page_size={page_size}&orderby={orderby}&desc={desc}&id={session_id}&user_id={3      --header 'Authorization: Bearer <YOUR_API_KEY>'
+Dark
+Light JavaScript
+1 {2     "code": 0,
+
+=== Page 51 ===
+3     "data": [{4         "agent_id": "e9e2b9c2b2f911ef801d0242ac120006",5         "dsl": {6             "answer": [],7             "components": {8                 "Answer:OrangeTermsBurn": {9                     "downstream": [],10                     "obj": {11                         "component_name": "Answer",12                         "params": {}13                     },14                     "upstream": []15                 },16                 "Generate:SocialYearsRemain": {17                     "downstream": [],18                     "obj": {19                         "component_name": "Generate",20                         "params": {21                             "cite": true,22                             "frequency_penalty": 0.7,23                             "llm_id": "gpt-4o___OpenAI-API@OpenAI-API-Compatible",24                             "message_history_window_size": 12,25                             "parameters": [],26                             "presence_penalty": 0.4,27                             "prompt": "Please summarize the following paragraph. Pay attention to the numbers and do not make things up. The paragraph 28                             "temperature": 0.1,29                             "top_p": 0.330                         }31                     },32                     "upstream": []33                 },34                 "begin": {35                     "downstream": [],36                     "obj": {37                         "component_name": "Begin",38                         "params": {}39                     },40                     "upstream": []41                 }42             },43             "graph": {44                 "edges": [],45                 "nodes": [46                     {47                         "data": {48                             "label": "Begin",49                             "name": "begin"50                         },51                         "height": 44,52                         "id": "begin",53                         "position": {54                             "x": 50,55                             "y": 20056                         },57                         "sourcePosition": "left",58                         "targetPosition": "right",59                         "type": "beginNode",60                         "width": 20061                     },62                     {63                         "data": {64                             "form": {65                                 "cite": true,66                                 "frequencyPenaltyEnabled": true,67                                 "frequency_penalty": 0.7,68                                 "llm_id": "gpt-4o___OpenAI-API@OpenAI-API-Compatible",69                                 "maxTokensEnabled": true,70                                 "message_history_window_size": 12,71                                 "parameters": [],72                                 "presencePenaltyEnabled": true,73                                 "presence_penalty": 0.4,74                                 "prompt": "Please summarize the following paragraph. Pay attention to the numbers and do not make things up. The paragr75                                 "temperature": 0.1,76                                 "temperatureEnabled": true,77                                 "topPEnabled": true,78                                 "top_p": 0.379                             },80                             "label": "Generate",81                             "name": "Generate Answer_0"82                         },83                         "dragging": false,84                         "height": 105,85                         "id": "Generate:SocialYearsRemain",86                         "position": {87                             "x": 561.3457829707513,88                             "y": 178.721118231264189                         },90                         "positionAbsolute": {91                             "x": 561.3457829707513,92                             "y": 178.721118231264193                         },94                         "selected": true,95                         "sourcePosition": "right",96                         "targetPosition": "left",97                         "type": "generateNode",98                         "width": 20099                     },100                     {101                         "data": {102                             "form": {},103                             "label": "Answer",104                             "name": "Dialogue_0"105                         },106                         "height": 44,107                         "id": "Answer:OrangeTermsBurn",108                         "position": {109                             "x": 317.2368194777658,110                             "y": 218.30635555445093111                         },112                         "sourcePosition": "right",113                         "targetPosition": "left",114                         "type": "logicNode",
+
+=== Page 52 ===
+Failure:
+Delete agent's sessions
+DELETE/api/v1/agents/{agent_id}/sessions
+Deletes sessions of a agent by ID.
+Request
+Method: DELETEURL: /api/v1/agents/{agent_id}/sessions
+Headers:
+'content-Type: application/json'
+'Authorization: Bearer <YOUR_API_KEY>'
+Body:
+"ids": list[string]
+Request example
+Request Parameters
+agent_id: (Path parameter)The ID of the associated agent.
+"ids": (Body Parameter), list[string]
+The IDs of the sessions to delete. If it is not speciﬁed, all sessions associated with the speciﬁed agent will be deleted.
+Response
+Success:
+115                         "width": 200116                     }117                 ]118             },119             "history": [],120             "messages": [],121             "path": [],122             "reference": []123         },124         "id": "792dde22b2fa11ef97550242ac120006",125         "message": [126             {127                 "content": "Hi! I'm your smart assistant. What can I do for you?",128                 "role": "assistant"129             }130         ],131         "source": "agent",132         "user_id": ""133     }]134 }
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "You don't own the agent ccd2f856b12311ef94ca0242ac1200052."4 }
+Dark
+Light JavaScript
+1 curl --request DELETE \2      --url http://{address}/api/v1/agents/{agent_id}/sessions \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --data '6      {7           "ids": ["test_1", "test_2"]8      }'
+
+=== Page 53 ===
+Failure:
+Generate related questions
+POST/api/v1/sessions/related_questions
+Generates ﬁve to ten alternative question strings from the user's original query to retrieve more relevant search results.
+This operation requires a Bearer Login Token, which typically expires with in 24 hours. You can ﬁnd the it in the Request Headers in your browser easily asshown below:
+Dark
+Light JavaScript
+1 {2     "code": 03 }
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "The agent doesn't own the session cbd31e52f73911ef93b232903b842af6"4 }
+
+=== Page 54 ===
+[无法提取文本，可能是扫描版或图片]
+
+=== Page 55 ===
+:::tip NOTE The chat model autonomously determines the number of questions to generate based on the instruction, typically between ﬁve and ten. :::
+Request
+Method: POSTURL: /api/v1/sessions/related_questions
+Headers:
+'content-Type: application/json'
+'Authorization: Bearer <YOUR_LOGIN_TOKEN>'
+Body:
+"question": string
+"industry": string
+Request example
+Request Parameters
+"question": (Body Parameter), string The original user question.
+"industry": (Body Parameter), string Industry of the question.
+Response
+Success:
+Dark
+Light JavaScript
+1 curl --request POST \2      --url http://{address}/api/v1/sessions/related_questions \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_LOGIN_TOKEN>' \5      --data '6      {7           "question": "What are the key advantages of Neovim over Vim?",8           "industry": "software_development"9      }'
+Dark
+Light JavaScript
+1 {2     "code": 0,3     "data": [4         "What makes Neovim superior to Vim in terms of features?",5         "How do the benefits of Neovim compare to those of Vim?",6         "What advantages does Neovim offer that are not present in Vim?",7         "In what ways does Neovim outperform Vim in functionality?",8         "What are the most significant improvements in Neovim compared to Vim?",9         "What unique advantages does Neovim bring to the table over Vim?",10         "How does the user experience in Neovim differ from Vim in terms of benefits?",11         "What are the top reasons to switch from Vim to Neovim?",
+
+=== Page 56 ===
+Failure:
+AGENT MANAGEMENT
+List agents
+GET/api/v1/agents?page={page}&page_size={page_size}&orderby={orderby}&desc={desc}&name={agent_name}&id={agent_id}
+Lists agents.
+Request
+Method: GETURL: /api/v1/agents?page={page}&page_size={page_size}&orderby={orderby}&desc={desc}&title={agent_name}&id={agent_id}
+Headers:
+'Authorization: Bearer <YOUR_API_KEY>'
+Request example
+Request parameters
+page: (Filter parameter), integer
+Speciﬁes the page on which the agents will be displayed. Defaults to 1.
+page_size: (Filter parameter), integer
+The number of agents on each page. Defaults to 30.
+orderby: (Filter parameter), string
+The attribute by which the results are sorted. Available options:
+create_time (default)
+update_time
+desc: (Filter parameter), boolean
+Indicates whether the retrieved agents should be sorted in descending order. Defaults to true.
+id: (Filter parameter), string
+The ID of the agent to retrieve.
+title: (Filter parameter), string
+The name of the agent to retrieve.
+Response
+Success:
+12         "What features of Neovim are considered more advanced than those in Vim?"13     ],14     "message": "success"15 }
+Dark
+Light JavaScript
+1 {2     "code": 401,3     "data": null,4     "message": "<Unauthorized '401: Unauthorized'>"5 }
+Dark
+Light JavaScript
+1 curl --request GET \2      --url http://{address}/api/v1/agents?page={page}&page_size={page_size}&orderby={orderby}&desc={desc}&title={agent_name}&id={agent_id} \3      --header 'Authorization: Bearer <YOUR_API_KEY>'
+Dark
+Light
+
+=== Page 57 ===
+Failure:
+Create agent
+POST/api/v1/agents
+Create an agent.
+Request
+Method: POSTURL: /api/v1/agents
+Headers:
+'Content-Type: application/json
+'Authorization: Bearer <YOUR_API_KEY>'
+Body:
+"title": string
+"description": string
+"dsl": object
+Request example
+JavaScript
+1 {2     "code": 0,3     "data": [4         {5             "avatar": null,6             "canvas_type": null,7             "create_date": "Thu, 05 Dec 2024 19:10:36 GMT",8             "create_time": 1733397036424,9             "description": null,10             "dsl": {11                 "answer": [],12                 "components": {13                     "begin": {14                         "downstream": [],15                         "obj": {16                             "component_name": "Begin",17                             "params": {}18                         },19                         "upstream": []20                     }21                 },22                 "graph": {23                     "edges": [],24                     "nodes": [25                         {26                             "data": {27                                 "label": "Begin",28                                 "name": "begin"29                             },30                             "height": 44,31                             "id": "begin",32                             "position": {33                                 "x": 50,34                                 "y": 20035                             },36                             "sourcePosition": "left",37                             "targetPosition": "right",38                             "type": "beginNode",39                             "width": 20040                         }41                     ]42                 },43                 "history": [],44                 "messages": [],45                 "path": [],46                 "reference": []47             },48             "id": "8d9ca0e2b2f911ef9ca20242ac120006",49             "title": "123465",50             "update_date": "Thu, 05 Dec 2024 19:10:56 GMT",51             "update_time": 1733397056801,52             "user_id": "69736c5e723611efb51b0242ac120007"53         }54     ]55 }
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "The agent doesn't exist."4 }
+
+=== Page 58 ===
+Request parameters
+title: (Body parameter), string, RequiredThe title of the agent.
+description: (Body parameter), string
+The description of the agent. Defaults to None.
+dsl: (Body parameter), object, RequiredThe canvas DSL object of the agent.
+Response
+Success:
+Failure:
+Update agent
+PUT/api/v1/agents/{agent_id}
+Update an agent by id.
+Request
+Method: PUTURL: /api/v1/agents/{agent_id}
+Headers:
+'Content-Type: application/json
+'Authorization: Bearer <YOUR_API_KEY>'
+Body:
+"title": string
+"description": string
+"dsl": object
+Dark
+Light JavaScript
+1 curl --request POST \2      --url http://{address}/api/v1/agents \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --data '{6          "title": "Test Agent",7          "description": "A test agent",8          "dsl": {9            // ... Canvas DSL here ...10          }11      }'
+Dark
+Light JavaScript
+1 {2     "code": 0,3     "data": true,4     "message": "success"5 }
+Dark
+Light JavaScript
+1 {2     "code": 102,3     "message": "Agent with title test already exists."4 }
+
+=== Page 59 ===
+Request example
+Request parameters
+agent_id: (Path parameter), string
+The id of the agent to be updated.
+title: (Body parameter), string
+The title of the agent.
+description: (Body parameter), string
+The description of the agent.
+dsl: (Body parameter), object
+The canvas DSL object of the agent.
+Only specify the parameter you want to change in the request body. If a parameter does not exist or is None, it won't be updated.
+Response
+Success:
+Failure:
+Delete agent
+DELETE/api/v1/agents/{agent_id}
+Delete an agent by id.
+Request
+Method: DELETEURL: /api/v1/agents/{agent_id}
+Headers:
+'Content-Type: application/json
+Dark
+Light JavaScript
+1 curl --request PUT \2      --url http://{address}/api/v1/agents/58af890a2a8911f0a71a11b922ed82d6 \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --data '{6          "title": "Test Agent",7          "description": "A test agent",8          "dsl": {9            // ... Canvas DSL here ...10          }11      }'
+Dark
+Light JavaScript
+1 {2     "code": 0,3     "data": true,4     "message": "success"5 }
+Dark
+Light JavaScript
+1 {2     "code": 103,3     "message": "Only owner of canvas authorized for this operation."4 }
+
+=== Page 60 ===
+'Authorization: Bearer <YOUR_API_KEY>'
+Request example
+Request parameters
+agent_id: (Path parameter), string
+The id of the agent to be deleted.
+Response
+Success:
+Failure:
+System
+Check system health
+GET/v1/system/healthz
+Check the health status of RAGFlow’s dependencies (database, Redis, document engine, object storage).
+Request
+Method: GETURL: /v1/system/healthz
+Headers:'Content-Type: application/json' (no Authorization required)
+Request example
+Dark
+Light JavaScript
+1 curl --request DELETE \2      --url http://{address}/api/v1/agents/58af890a2a8911f0a71a11b922ed82d6 \3      --header 'Content-Type: application/json' \4      --header 'Authorization: Bearer <YOUR_API_KEY>' \5      --data '{}'
+Dark
+Light JavaScript
+1 {2     "code": 0,3     "data": true,4     "message": "success"5 }
+Dark
+Light JavaScript
+1 {2     "code": 103,3     "message": "Only owner of canvas authorized for this operation."4 }
+Dark
+Light
+
+=== Page 61 ===
+Request parameters
+address: (Path parameter), stringThe host and port of the backend service (e.g., localhost:7897).
+Responses
+200 OK ‒ All services healthy
+500 Internal Server Error ‒ At least one service unhealthy
+Explanation:
+Each service is reported as "ok" or "nok".The top-level status reﬂects overall health.If any service is "nok", detailed error info appears in _meta.
+JavaScript
+1 curl --request GET2      --url http://{address}/v1/system/healthz3      --header 'Content-Type: application/json'
+Dark
+Light JavaScript
+1 HTTP/1.1 200 OK2 Content-Type: application/json34 {5   "db": "ok",6   "redis": "ok",7   "doc_engine": "ok",8   "storage": "ok",9   "status": "ok"10 }
+Dark
+Light JavaScript
+1 HTTP/1.1 500 INTERNAL SERVER ERROR2 Content-Type: application/json34 {5   "db": "ok",6   "redis": "nok",7   "doc_engine": "ok",8   "storage": "ok",9   "status": "nok",10   "_meta": {11     "redis": {12       "elapsed": "5.2",13       "error": "Lost connection!"14     }15   }16 }
+

@@ -1,0 +1,631 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>RagFlowCli</name>
+    </assembly>
+    <members>
+        <member name="T:RagFlowCli.Application.DTOs.CreateDatasetRequest">
+            <summary>
+            创建数据集请求
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Application.DTOs.DatasetResponse">
+            <summary>
+            数据集响应
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Application.DTOs.UpdateDatasetRequest">
+            <summary>
+            更新数据集请求
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Application.Interfaces.ICliContext">
+            <summary>
+            CLI 上下文接口
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Application.Services.IDatasetService">
+            <summary>
+            数据集服务接口
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Application.Services.DatasetService">
+            <summary>
+            数据集服务实现
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Application.Services.IDocumentService">
+            <summary>
+            文档服务接口
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Application.Services.DocumentService">
+            <summary>
+            文档服务实现
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Commands.DoctorCommand">
+            <summary>
+            系统诊断命令 - 提供系统健康检查和诊断功能
+            </summary>
+        </member>
+        <member name="M:RagFlowCli.Commands.DoctorCommand.Create">
+            <summary>
+            创建 doctor 命令
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Configuration.EnvironmentManager">
+            <summary>
+            环境配置管理类 - 支持多环境配置（dev/prod 等）
+            </summary>
+        </member>
+        <member name="P:RagFlowCli.Configuration.EnvironmentManager.CurrentEnvironment">
+            <summary>
+            当前激活的环境名称
+            </summary>
+        </member>
+        <member name="M:RagFlowCli.Configuration.EnvironmentManager.GetAvailableEnvironments">
+            <summary>
+            获取所有可用的环境列表
+            </summary>
+        </member>
+        <member name="M:RagFlowCli.Configuration.EnvironmentManager.LoadEnvironment(System.String)">
+            <summary>
+            加载指定环境的配置
+            </summary>
+            <param name="environmentName">环境名称</param>
+            <returns>配置实例</returns>
+        </member>
+        <member name="M:RagFlowCli.Configuration.EnvironmentManager.SaveEnvironment(RagFlowCli.RagFlowConfig,System.String)">
+            <summary>
+            保存配置到指定环境
+            </summary>
+            <param name="config">配置对象</param>
+            <param name="environmentName">环境名称</param>
+        </member>
+        <member name="M:RagFlowCli.Configuration.EnvironmentManager.SwitchEnvironment(System.String)">
+            <summary>
+            切换当前环境
+            </summary>
+            <param name="environmentName">环境名称</param>
+        </member>
+        <member name="M:RagFlowCli.Configuration.EnvironmentManager.GetCurrentConfig">
+            <summary>
+            获取当前环境配置
+            </summary>
+        </member>
+        <member name="M:RagFlowCli.Configuration.EnvironmentManager.ExportEnvironment(System.String,System.String)">
+            <summary>
+            导出环境配置到文件
+            </summary>
+        </member>
+        <member name="M:RagFlowCli.Configuration.EnvironmentManager.ImportEnvironment(System.String,System.String)">
+            <summary>
+            从文件导入环境配置
+            </summary>
+        </member>
+        <member name="M:RagFlowCli.Configuration.EnvironmentManager.DeleteEnvironment(System.String)">
+            <summary>
+            删除环境配置
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.RagFlowConfig">
+            <summary>
+            RAGFlow 配置类 - 管理 API 连接和默认参数设置
+            支持从环境变量、配置文件和命令行参数加载配置
+            </summary>
+        </member>
+        <member name="P:RagFlowCli.RagFlowConfig.BaseUrl">
+            <summary>
+            RAGFlow API 基础 URL
+            默认值：https://ragflow.getac.com
+            可通过环境变量 RAGFLOW_BASE_URL 覆盖
+            </summary>
+        </member>
+        <member name="P:RagFlowCli.RagFlowConfig.ApiKey">
+            <summary>
+            RAGFlow API 密钥
+            必须设置，可通过以下方式：
+            1. 环境变量 RAGFLOW_API_KEY
+            2. 配置文件
+            3. 命令行参数 --api-key
+            </summary>
+        </member>
+        <member name="P:RagFlowCli.RagFlowConfig.DefaultDatasetIds">
+            <summary>
+            搜索操作默认的数据集 ID 列表
+            设置后可在搜索时自动使用这些数据集
+            </summary>
+        </member>
+        <member name="P:RagFlowCli.RagFlowConfig.DefaultTopK">
+            <summary>
+            搜索操作默认返回的结果数量
+            必须大于 0
+            </summary>
+        </member>
+        <member name="P:RagFlowCli.RagFlowConfig.DefaultChatId">
+            <summary>
+            聊天助手默认 ID
+            设置后可在聊天命令中省略 --chat-id 参数
+            </summary>
+        </member>
+        <member name="P:RagFlowCli.RagFlowConfig.DefaultAgentId">
+            <summary>
+            Agent 默认 ID
+            设置后可在 Agent 命令中省略 --agent-id 参数
+            </summary>
+        </member>
+        <member name="P:RagFlowCli.RagFlowConfig.DefaultModel">
+            <summary>
+            LLM 模型默认名称
+            例如："qwen-plus", "gpt-4" 等
+            </summary>
+        </member>
+        <member name="M:RagFlowCli.RagFlowConfig.FromEnvironment">
+            <summary>
+            从环境变量加载配置
+            优先级：环境变量 > 默认值
+            </summary>
+            <returns>配置实例</returns>
+        </member>
+        <member name="M:RagFlowCli.RagFlowConfig.GetConfigDirectory">
+            <summary>
+            获取配置目录路径
+            根据操作系统返回不同的配置目录：
+            - Windows: %APPDATA%\RagFlowCli
+            - Linux: ~/.config/RagFlowCli
+            - macOS: ~/Library/Application Support/RagFlowCli
+            </summary>
+            <returns>配置目录的完整路径</returns>
+        </member>
+        <member name="M:RagFlowCli.RagFlowConfig.GetConfigFilePath">
+            <summary>
+            获取配置文件路径
+            </summary>
+            <returns>config.json 的完整路径</returns>
+        </member>
+        <member name="M:RagFlowCli.RagFlowConfig.LoadFromFile">
+            <summary>
+            从配置文件加载配置
+            如果配置文件不存在或加载失败，回退到环境变量配置
+            </summary>
+            <returns>配置实例</returns>
+            <remarks>
+            配置文件为 JSON 格式，示例：
+            {
+              "baseUrl": "https://ragflow.example.com",
+              "apiKey": "your-api-key",
+              "defaultDatasetIds": ["dataset-1", "dataset-2"],
+              "defaultTopK": 10
+            }
+            </remarks>
+        </member>
+        <member name="M:RagFlowCli.RagFlowConfig.SaveToFile">
+            <summary>
+            保存配置到文件
+            如果配置目录不存在会自动创建
+            </summary>
+            <remarks>
+            配置文件会覆盖现有文件，请谨慎操作
+            敏感信息（如 API Key）建议加密存储
+            </remarks>
+        </member>
+        <member name="M:RagFlowCli.RagFlowConfig.Validate">
+            <summary>
+            验证配置的有效性
+            检查所有必填字段和格式要求
+            </summary>
+            <exception cref="T:System.InvalidOperationException">当配置无效时抛出</exception>
+            <remarks>
+            验证项目：
+            1. API Key 不能为空
+            2. Base URL 必须是有效的 HTTP/HTTPS URL
+            3. Dataset IDs 不能包含空字符串
+            4. Top-K 必须大于 0
+            </remarks>
+        </member>
+        <member name="T:RagFlowCli.Core.ServiceConfiguration">
+            <summary>
+            服务配置 - 配置依赖注入容器
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Domain.Interfaces.IDatasetRepository">
+            <summary>
+            数据集仓储接口
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Domain.Interfaces.IDocumentRepository">
+            <summary>
+            文档仓储接口
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Domain.ValueObjects.ApiKey">
+            <summary>
+            API Key 值对象
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Domain.ValueObjects.DatasetId">
+            <summary>
+            数据集 ID 值对象
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Domain.ValueObjects.DocumentId">
+            <summary>
+            文档 ID 值对象
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Helpers.ConfigHelper">
+            <summary>
+            配置助手 - 提供配置显示和辅助方法
+            </summary>
+        </member>
+        <member name="M:RagFlowCli.Helpers.ConfigHelper.ShowConfiguration(RagFlowCli.RagFlowConfig,System.Boolean)">
+            <summary>
+            显示配置信息
+            </summary>
+            <param name="cfg">配置对象</param>
+            <param name="showHeader">是否显示标题</param>
+        </member>
+        <member name="T:RagFlowCli.Infrastructure.ConsoleLogger">
+            <summary>
+            控制台日志实现
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Infrastructure.ConsoleLoggerProvider">
+            <summary>
+            控制台日志提供程序
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Infrastructure.HttpService">
+            <summary>
+            HTTP 服务实现
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Infrastructure.ICacheService">
+            <summary>
+            缓存服务接口
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Infrastructure.IHttpService">
+            <summary>
+            HTTP 服务接口
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Infrastructure.MemoryCacheService">
+            <summary>
+            内存缓存服务实现
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Middleware.CachingMiddleware">
+            <summary>
+            缓存中间件
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Middleware.Context">
+            <summary>
+            中间件上下文
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Middleware.ExceptionMiddleware">
+            <summary>
+            异常处理中间件
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Middleware.IMiddleware">
+            <summary>
+            中间件接口
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Middleware.LoggingMiddleware">
+            <summary>
+            日志记录中间件
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Middleware.MiddlewarePipeline">
+            <summary>
+            中间件管道
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Middleware.ValidationMiddleware">
+            <summary>
+            参数验证中间件
+            </summary>
+        </member>
+        <member name="M:RagFlowCli.Program.CreateQuickSearchCommand">
+            <summary>
+            简化搜索命令：ragflow search "问题" [--top-k 10] [--highlight] [--dataset-ids "..."]
+            或 ragflow search --list 列出可用数据集
+            使用配置文件中的默认值（如果设置）
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Security.SecureStorage">
+            <summary>
+            安全存储助手 - 提供 API Key 加密存储功能
+            </summary>
+        </member>
+        <member name="M:RagFlowCli.Security.SecureStorage.EncryptApiKey(System.String)">
+            <summary>
+            加密 API Key
+            Windows 平台使用 DPAPI，其他平台使用 AES 加密
+            </summary>
+            <param name="apiKey">要加密的 API Key</param>
+            <returns>Base64 编码的加密字符串</returns>
+            <exception cref="T:System.ArgumentException">当 API Key 为空时抛出</exception>
+            <remarks>
+            Windows: 使用 DPAPI 保护数据（最安全）
+            Linux/macOS: 使用 AES-256 加密（生产环境应使用 libsecret/Keychain）
+            </remarks>
+        </member>
+        <member name="M:RagFlowCli.Security.SecureStorage.DecryptApiKey(System.String)">
+            <summary>
+            解密 API Key
+            </summary>
+            <param name="encryptedApiKey">Base64 编码的加密字符串</param>
+            <returns>解密后的 API Key 原文</returns>
+            <exception cref="T:System.ArgumentException">当加密字符串为空时抛出</exception>
+            <exception cref="T:System.InvalidOperationException">当解密失败时抛出</exception>
+        </member>
+        <member name="M:RagFlowCli.Security.SecureStorage.GetMachineKey">
+            <summary>
+            获取机器密钥（用于非 Windows 平台）
+            </summary>
+            <summary>
+            获取机器密钥（用于非 Windows 平台）
+            基于机器名和用户名生成唯一的 AES 密钥
+            </summary>
+            <returns>32 字节 SHA256 哈希值</returns>
+        </member>
+        <member name="M:RagFlowCli.Security.SecureStorage.SaveEncryptedApiKey(System.String,System.String)">
+            <summary>
+            保存加密的 API Key 到配置文件
+            </summary>
+            <param name="apiKey">要保存的 API Key 原文</param>
+            <param name="configPath">配置文件路径</param>
+            <remarks>
+            配置文件会标记 IsEncrypted=true 以区分明文配置
+            </remarks>
+        </member>
+        <member name="M:RagFlowCli.Security.SecureStorage.LoadDecryptedApiKey(System.String)">
+            <summary>
+            从配置文件加载并解密 API Key
+            </summary>
+            <param name="configPath">配置文件路径</param>
+            <returns>解密后的 API Key，如果文件不存在则返回 null</returns>
+        </member>
+        <member name="T:RagFlowCli.Services.ILoggingService">
+            <summary>
+            日志服务 - 提供统一的日志记录功能
+            </summary>
+        </member>
+        <member name="M:RagFlowCli.Services.ILoggingService.Debug(System.String,System.Object[])">
+            <summary>
+            记录调试信息
+            </summary>
+        </member>
+        <member name="M:RagFlowCli.Services.ILoggingService.Info(System.String,System.Object[])">
+            <summary>
+            记录信息
+            </summary>
+        </member>
+        <member name="M:RagFlowCli.Services.ILoggingService.Warning(System.String,System.Object[])">
+            <summary>
+            记录警告
+            </summary>
+        </member>
+        <member name="M:RagFlowCli.Services.ILoggingService.Error(System.String,System.Exception,System.Object[])">
+            <summary>
+            记录错误
+            </summary>
+        </member>
+        <member name="M:RagFlowCli.Services.ILoggingService.Critical(System.String,System.Exception,System.Object[])">
+            <summary>
+            记录关键错误
+            </summary>
+        </member>
+        <member name="M:RagFlowCli.Services.ILoggingService.TrackPerformance(System.String,System.Int64)">
+            <summary>
+            记录性能追踪
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Services.LoggingService">
+            <summary>
+            日志服务实现 - 基于 Microsoft.Extensions.Logging 的统一日志记录
+            支持调试、信息、警告、错误、关键等级别
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Services.RagFlowService">
+            <summary>
+            RAGFlow API 服务 - 提供所有 API 操作的封装
+            </summary>
+        </member>
+        <member name="F:RagFlowCli.Services.RagFlowService.SharedHttpClient">
+            <summary>
+            共享的 HttpClient 单例实例
+            避免每次创建新实例导致 socket 耗尽
+            </summary>
+        </member>
+        <member name="M:RagFlowCli.Services.RagFlowService.#ctor(System.String,System.String)">
+            <summary>
+            创建 RagFlowService 实例
+            </summary>
+            <param name="baseUrl">RAGFlow API 基础 URL</param>
+            <param name="apiKey">API 密钥</param>
+        </member>
+        <member name="M:RagFlowCli.Services.RagFlowService.#ctor(System.Net.Http.HttpClient,System.String,System.String)">
+            <summary>
+            用于测试的构造函数（注入 HttpClient）
+            </summary>
+            <param name="httpClient">注入的 HttpClient 实例</param>
+            <param name="baseUrl">RAGFlow API 基础 URL</param>
+            <param name="apiKey">API 密钥</param>
+        </member>
+        <member name="T:RagFlowCli.Utilities.ErrorHelper">
+            <summary>
+            错误助手 - 提供智能错误提示和日志记录
+            支持 RagFlowException、HttpRequestException、InvalidOperationException 等错误类型
+            根据错误代码提供具体的解决方案建议
+            </summary>
+        </member>
+        <member name="M:RagFlowCli.Utilities.ErrorHelper.WriteSmartError(System.Exception,System.String)">
+            <summary>
+            写入智能错误信息
+            根据异常类型提供不同的解决方案和建议
+            </summary>
+            <param name="ex">异常对象</param>
+            <param name="context">错误发生的上下文（如命令名称）</param>
+            <example>
+            <code>
+            ErrorHelper.WriteSmartError(ex, "dataset create");
+            </code>
+            </example>
+        </member>
+        <member name="M:RagFlowCli.Utilities.ErrorHelper.WriteWarning(System.String)">
+            <summary>
+            写入警告信息
+            用于显示非致命性问题的提示
+            </summary>
+            <param name="message">警告消息</param>
+        </member>
+        <member name="M:RagFlowCli.Utilities.ErrorHelper.WriteSuccess(System.String)">
+            <summary>
+            写入成功信息
+            用于显示操作成功的确认
+            </summary>
+            <param name="message">成功消息</param>
+        </member>
+        <member name="M:RagFlowCli.Utilities.ErrorHelper.WriteInfo(System.String)">
+            <summary>
+            写入信息消息
+            用于显示一般性信息
+            </summary>
+            <param name="message">信息消息</param>
+        </member>
+        <member name="M:RagFlowCli.Utilities.ErrorHelper.WriteTip(System.String)">
+            <summary>
+            写入提示信息
+            用于显示操作建议和使用技巧
+            </summary>
+            <param name="message">提示消息</param>
+        </member>
+        <member name="T:RagFlowCli.Utilities.TableFormatter">
+            <summary>
+            表格格式化工具 - 提供控制台表格输出和格式化工具方法
+            </summary>
+        </member>
+        <member name="M:RagFlowCli.Utilities.TableFormatter.GetDisplayWidth(System.String)">
+            <summary>
+            计算字符串的显示宽度（中文字符占 2 个位置，其他字符占 1 个位置）
+            </summary>
+        </member>
+        <member name="M:RagFlowCli.Utilities.TableFormatter.TruncateByDisplayWidth(System.String,System.Int32)">
+            <summary>
+            按显示宽度截断字符串（保留中文字符完整性）
+            </summary>
+        </member>
+        <member name="M:RagFlowCli.Utilities.TableFormatter.PadRightByDisplayWidth(System.String,System.Int32)">
+            <summary>
+            按显示宽度填充字符串（用于表格对齐）
+            </summary>
+        </member>
+        <member name="M:RagFlowCli.Utilities.TableFormatter.Truncate(System.String,System.Int32)">
+            <summary>
+            按显示宽度截断字符串（考虑中文字符占 2 个位置）
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Utilities.OutputTheme">
+            <summary>
+            输出主题类型
+            </summary>
+        </member>
+        <member name="F:RagFlowCli.Utilities.OutputTheme.Default">
+            <summary>
+            默认主题（白色文字）
+            </summary>
+        </member>
+        <member name="F:RagFlowCli.Utilities.OutputTheme.Dark">
+            <summary>
+            暗色主题
+            </summary>
+        </member>
+        <member name="F:RagFlowCli.Utilities.OutputTheme.Light">
+            <summary>
+            亮色主题
+            </summary>
+        </member>
+        <member name="F:RagFlowCli.Utilities.OutputTheme.Minimal">
+            <summary>
+            极简主题（无颜色）
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Utilities.ThemeManager">
+            <summary>
+            输出主题管理器 - 管理控制台输出颜色主题
+            </summary>
+        </member>
+        <member name="P:RagFlowCli.Utilities.ThemeManager.CurrentTheme">
+            <summary>
+            当前主题
+            </summary>
+        </member>
+        <member name="M:RagFlowCli.Utilities.ThemeManager.ApplyTheme(RagFlowCli.Utilities.OutputTheme)">
+            <summary>
+            应用主题
+            </summary>
+        </member>
+        <member name="M:RagFlowCli.Utilities.ThemeManager.GetSuccessIcon">
+            <summary>
+            获取成功图标
+            </summary>
+        </member>
+        <member name="M:RagFlowCli.Utilities.ThemeManager.GetWarningIcon">
+            <summary>
+            获取警告图标
+            </summary>
+        </member>
+        <member name="M:RagFlowCli.Utilities.ThemeManager.GetErrorIcon">
+            <summary>
+            获取错误图标
+            </summary>
+        </member>
+        <member name="M:RagFlowCli.Utilities.ThemeManager.GetInfoIcon">
+            <summary>
+            获取信息图标
+            </summary>
+        </member>
+        <member name="M:RagFlowCli.Utilities.ThemeManager.WriteThemed(System.String,RagFlowCli.Utilities.ThemeColor)">
+            <summary>
+            写入带主题颜色的消息
+            </summary>
+        </member>
+        <member name="T:RagFlowCli.Utilities.ThemeColor">
+            <summary>
+            主题颜色枚举
+            </summary>
+        </member>
+        <member name="F:RagFlowCli.Utilities.ThemeColor.Success">
+            <summary>
+            成功（绿色）
+            </summary>
+        </member>
+        <member name="F:RagFlowCli.Utilities.ThemeColor.Warning">
+            <summary>
+            警告（黄色）
+            </summary>
+        </member>
+        <member name="F:RagFlowCli.Utilities.ThemeColor.Error">
+            <summary>
+            错误（红色）
+            </summary>
+        </member>
+        <member name="F:RagFlowCli.Utilities.ThemeColor.Info">
+            <summary>
+            信息（青色）
+            </summary>
+        </member>
+        <member name="F:RagFlowCli.Utilities.ThemeColor.Debug">
+            <summary>
+            调试（灰色）
+            </summary>
+        </member>
+    </members>
+</doc>
